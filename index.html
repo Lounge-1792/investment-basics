@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DAY 3 リンゴ積み立てワーク</title>
+<style>
+:root{--bg:#fff;--ink:#0F2438;--blue:#006BA6;--sub:#6B7C8F;--line:#CBD5E1;--soft:#EAF4FA;--card:#fff;--hero:#006BA6;--err:#B42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F2438;--ink:#F1F5F9;--blue:#5BB6E8;--sub:#9FB1C4;--line:#334A63;--soft:#14324A;--card:#12293F;--err:#FDA29B}}
+:root[data-theme="dark"]{--bg:#0F2438;--ink:#F1F5F9;--blue:#5BB6E8;--sub:#9FB1C4;--line:#334A63;--soft:#14324A;--card:#12293F;--err:#FDA29B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub);padding:12px 0;border-bottom:2px solid var(--line);letter-spacing:.05em}
+.ch{color:var(--blue);font-weight:700;margin:18px 0 0;font-size:14px}
+h2{font-size:clamp(34px,8vw,52px);margin:0 0 14px;line-height:1.2;padding-bottom:10px;position:relative}
+h2:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;background:var(--blue)}
+.q{text-align:center;font-weight:700;font-size:clamp(16px,3.6vw,22px);margin:16px 0}
+.tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0 16px}
+.tabs button{font:inherit;font-size:13px;padding:10px 0;border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer}
+.tabs .on{background:var(--hero);color:#fff;border-color:var(--hero);font-weight:700}
+.tabs .done{color:var(--ink)}.tabs .lock{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:0}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.hero{background:var(--hero);color:#fff;padding:22px 24px}
+.hero .s{color:#BAE0F3;font-size:14px}.hero .big{font-size:40px;font-weight:700;margin:6px 0}.hero .mid{font-size:24px;font-weight:700}
+.hero hr{width:50px;border:0;border-top:3px solid #BAE0F3;margin:10px 0 12px;margin-left:0}
+.panel{border:1px solid var(--line);border-left:4px solid var(--hero);padding:18px 20px;background:var(--card)}
+.row{display:grid;grid-template-columns:120px 1fr 24px;gap:10px;align-items:center;margin-bottom:12px}
+.row label{font-weight:700}
+.row output,.row input{display:block;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:20px;font-weight:700;text-align:right;background:var(--card);color:var(--ink)}
+.row output{background:var(--soft)}
+.row input:focus{outline:2px solid var(--blue)}
+.row u{text-decoration:none;font-weight:700}
+.hint{font-size:13px;color:var(--sub);margin:4px 0 0}.err{color:var(--err)}
+.btn{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:4px;background:var(--hero);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--sub);border:1px solid var(--line);font-weight:400;font-size:13px;width:auto;padding:8px 14px;margin-top:24px}
+.foot{text-align:center;margin-top:14px;color:var(--sub);font-size:14px}
+.sw{overflow-x:auto;border:1px solid var(--line);margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{background:var(--hero);color:#fff;font-weight:700}th:first-child,td:first-child{text-align:left}
+tfoot td,.cmp td.b{font-weight:700;background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:var(--hero);color:#fff;padding:16px 20px}.card .s{color:#BAE0F3;font-size:13px}.card .n{font-size:30px;font-weight:700}
+textarea{width:100%;min-height:64px;padding:10px;border:1px solid var(--line);border-radius:4px;font:inherit;background:var(--card);color:var(--ink)}
+h3{font-size:16px;margin:18px 0 6px;color:var(--blue)}
+</style></head>
+<body><div class="wrap">
+<div class="top"><span>INVESTMENT BASICS — 投資の教室</span><span>DAY 3 — 個人ワーク</span></div>
+<div id="app"></div>
+<p class="hint">※ 教育シミュレーションです。値段はすべて教材用の架空の値で、実際には買いません。入力は、この端末のブラウザに自動保存されます。</p>
+<button class="btn ghost" id="reset">最初からやり直す</button>
+</div>
+<script>
+const P=[200,240,160,120,100,240,150],IN=2400,K='day3-apple-v1';
+let S={view:0,rec:[],note:['','']};
+try{const r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const f=n=>n.toLocaleString('ja-JP');
+const $=id=>document.getElementById(id);
+const carry=i=>i?S.rec[i-1].left:0;
+ 
+function tabs(c,v){
+ let h='<div class="tabs">';
+ for(let i=0;i<8;i++){
+   const lab=i<7?(i+1)+'月':'結果';
+   const ok=i<=c&&(i<7||c==7);
+   const cls=i==v?'on':ok&&i<c?'done':ok?'':'lock';
+   h+=`<button class="${cls}" data-i="${i}" ${ok?'':'disabled'}>${lab}${i<c&&i<7?' ✓':''}</button>`;
+ }
+ return h+'</div>';
+}
+ 
+function month(i){
+ const done=i<S.rec.length,r=S.rec[i],av=carry(i)+IN,p=P[i],mx=Math.floor(av/p),last=i==6;
+ const rule=i==0?'1月は前月の残金が 0円なので、使えるお金は 2,400円です。':`使えるお金 ＝ 前月の残金 ${f(carry(i))}円 ＋ 2,400円`;
+ const q=last?'最後の月です。買えるだけ買いましょう。':i==0?'1月のリンゴの値段です。今月は何個買いますか？':'値段が変わりました。今月は何個買いますか？';
+ return `<div class="ch">CHAPTER 04 — 毎月の判断｜${i+1}月</div><h2>Question</h2>
+ <p class="q">${q}</p>
+ <div class="grid"><div class="hero"><div class="s">${i+1}月のリンゴの値段（1個）</div><div class="big">${p} 円</div><hr><div class="s">今月受け取るお金</div><div class="mid">2,400 円</div></div>
+ <div class="panel">
+  <div class="row"><label>使えるお金</label><output>${f(av)}</output><u>円</u></div>
+  <div class="row"><label>買う個数${last?'（最大）':''}</label><input id="q" type="number" inputmode="numeric" min="0" max="${mx}" step="1" value="${done?r.qty:last?mx:''}" ${done||last?'readonly':''}><u>個</u></div>
+  <div class="row"><label>支出</label><output id="sp">${done?f(r.spend):''}</output><u>円</u></div>
+  <div class="row"><label>${last?'失効する残金':'次月へ残すお金'}</label><output id="lf">${done?f(r.left):''}</output><u>円</u></div>
+  <p class="hint">${rule}</p>
+  <p class="hint" id="m">今月買える最大：${mx}個（使えるお金 ÷ ${p}円 の整数部分）${last?'<br>150円未満の残金は失効します（このワークだけのルール）。':''}</p>
+  ${done?'<p class="hint">記録済みです。前の月の記録は変更できません。</p>':`<button class="btn" id="ok">${last?'記録して結果を見る':'記録して次の月へ'}</button>`}
+ </div></div>
+ <p class="foot">0個でもOK。残ったお金は翌月へ持ち越せます。</p>`;
+}
+ 
+function result(){
+ const tq=S.rec.reduce((a,r)=>a+r.qty,0),ex=S.rec[6].left;
+ const dq=P.map(p=>Math.floor(IN/p)),dt=dq.reduce((a,b)=>a+b,0),diff=tq-dt;
+ const dtxt=diff>0?`毎月2,400円分ずつ買う方法より ${diff}個多く集まりました。`:diff<0?`毎月2,400円分ずつ買う方法より ${-diff}個少なくなりました。`:'毎月2,400円分ずつ買う方法と同じ個数でした。';
+ const rows=S.rec.map((r,i)=>`<tr><td>${i+1}月</td><td>${P[i]}円</td><td>${f(r.avail)}円</td><td>${r.qty}個</td><td>${f(r.spend)}円</td><td>${f(r.left)}円</td></tr>`).join('');
+ const drows=P.map((p,i)=>`<tr><td>${i+1}月</td><td>${p}円</td><td>2,400円</td><td>${dq[i]}個</td></tr>`).join('');
+ return `<div class="ch">CHAPTER 05〜07 — あなたの結果</div><h2>7か月で何個集まった？</h2>
+ <div class="cards"><div class="card"><div class="s">受け取ったお金の合計</div><div class="n">16,800円</div></div><div class="card"><div class="s">集めたリンゴ</div><div class="n">${tq}個</div></div><div class="card"><div class="s">失効した残金</div><div class="n">${f(ex)}円</div></div></div>
+ <h3>あなたの記録シート</h3>
+ <div class="sw"><table><thead><tr><th>月</th><th>価格</th><th>使えるお金</th><th>買う個数</th><th>支出</th><th>残金</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td></td><td></td><td>${tq}個</td><td>${f(S.rec.reduce((a,r)=>a+r.spend,0))}円</td><td>失効 ${f(ex)}円</td></tr></tfoot></table></div>
+ <h3>ふりかえり</h3>
+ <p class="hint">問い① いちばん迷ったのは何月？その理由は？</p><textarea data-n="0">${S.note[0]||''}</textarea>
+ <p class="hint">問い② 個数を決めるとき、何を基準にした？</p><textarea data-n="1">${S.note[1]||''}</textarea>
+ <h3>別の買い方と比べる</h3>
+ <div class="sw"><table class="cmp"><thead><tr><th>項目</th><th>あなたの買い方</th><th>毎月2,400円分ずつ</th></tr></thead><tbody>
+ <tr><td>受け取ったお金</td><td>16,800円</td><td>16,800円</td></tr><tr><td>集めたリンゴ</td><td class="b">${tq}個</td><td class="b">${dt}個</td></tr><tr><td>失効した残金</td><td>${f(ex)}円</td><td>0円</td></tr><tr><td>決め方</td><td>毎月、値段を見て個数を判断</td><td>毎月、同じ金額で買う</td></tr></tbody></table></div>
+ <p class="q">${dtxt}</p>
+ <p class="hint">毎月2,400円分ずつ買った場合：${dq.join('個、')}個 ＝ 合計${dt}個（平均購入単価は 16,800円 ÷ ${dt}個 ≒ ${(16800/dt).toFixed(1)}円）。どちらが必ず良い、というものではありません。個数の多い少ないより、どう決めたかも振り返りましょう。</p>
+ <details><summary class="hint">毎月2,400円分ずつ買った場合の表</summary><div class="sw"><table><thead><tr><th>月</th><th>価格</th><th>購入金額</th><th>買えた個数</th></tr></thead><tbody>${drows}</tbody></table></div></details>`;
+}
+ 
+function render(){
+ const c=S.rec.length;if(S.view>c)S.view=c;const v=S.view;
+ $('app').innerHTML=tabs(c,v)+(v<7?month(v):result());
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{S.view=+b.dataset.i;save();render()});
+ document.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{S.note[+t.dataset.n]=t.value;save()});
+ if(v<7&&v==c){
+   const av=carry(v)+IN,p=P[v],mx=Math.floor(av/p),inp=$('q'),ok=$('ok');
+   const calc=()=>{
+     const s=inp.value,n=Number(s),valid=s!==''&&Number.isInteger(n)&&n>=0&&n<=mx;
+     $('sp').textContent=valid?f(n*p):'';$('lf').textContent=valid?f(av-n*p):'';
+     ok.disabled=!valid;$('m').classList.toggle('err',s!==''&&!valid);
+   };
+   inp.oninput=calc;calc();
+   ok.onclick=()=>{const n=Number(inp.value);S.rec.push({qty:n,avail:av,spend:n*p,left:av-n*p});S.view=Math.min(S.rec.length,7);save();render();scrollTo(0,0)};
+ }
+}
+$('reset').onclick=()=>{if(confirm('これまでの記録をすべて消して、1月からやり直しますか？')){S={view:0,rec:[],note:['','']};save();render();scrollTo(0,0)}};
+render();
+</script></body></html>
+ 

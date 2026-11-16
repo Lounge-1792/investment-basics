@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DAY 4 不動産ワーク</title>
+<style>
+:root{--bg:#fff;--ink:#0F2438;--blue:#006BA6;--sub:#6B7C8F;--line:#CBD5E1;--soft:#EAF4FA;--card:#fff;--hero:#006BA6;--err:#B42318;--ok:#157347;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F2438;--ink:#F1F5F9;--blue:#5BB6E8;--sub:#9FB1C4;--line:#334A63;--soft:#14324A;--card:#12293F;--err:#FDA29B;--ok:#6EE7A8}}
+:root[data-theme="dark"]{--bg:#0F2438;--ink:#F1F5F9;--blue:#5BB6E8;--sub:#9FB1C4;--line:#334A63;--soft:#14324A;--card:#12293F;--err:#FDA29B;--ok:#6EE7A8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub);padding:12px 0;border-bottom:2px solid var(--line);letter-spacing:.05em}
+.ch{color:var(--blue);font-weight:700;margin:18px 0 0;font-size:14px}
+h2{font-size:clamp(34px,8vw,52px);margin:0 0 14px;line-height:1.2;padding-bottom:10px;position:relative}
+h2:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;background:var(--blue)}
+.q{text-align:center;font-weight:700;font-size:clamp(16px,3.6vw,22px);margin:16px 0}
+.bar{height:6px;background:var(--line);margin:10px 0}.bar i{display:block;height:100%;background:var(--hero)}
+.grid{display:grid;grid-template-columns:1fr 1.4fr}
+@media(max-width:640px){.grid,.cards2{grid-template-columns:1fr!important}}
+.hero{background:var(--hero);color:#fff;padding:22px 24px}
+.hero .s{color:#BAE0F3;font-size:14px}.hero .big{font-size:34px;font-weight:700;margin:6px 0}.hero .l{font-size:15px}
+.hero hr{width:50px;border:0;border-top:3px solid #BAE0F3;margin:10px 0 12px}
+.panel{border:1px solid var(--line);border-left:4px solid var(--hero);padding:18px 20px;background:var(--card)}
+.row{display:grid;grid-template-columns:1fr 110px 40px;gap:10px;align-items:center;margin-bottom:6px}
+.row label{font-weight:700;font-size:15px}
+.row input{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:20px;font-weight:700;text-align:right;background:var(--card);color:var(--ink)}
+.row input:focus{outline:2px solid var(--blue)}.row u{text-decoration:none;font-weight:700;font-size:14px}
+.hint{font-size:13px;color:var(--sub);margin:4px 0 8px}.err{color:var(--err)}.ok{color:var(--ok)}
+.ex{background:var(--soft);padding:12px 14px;margin-top:10px;font-size:14px;border-left:4px solid var(--hero)}
+.btn{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:4px;background:var(--hero);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--sub);border:1px solid var(--line);font-weight:400;font-size:13px;width:auto;padding:8px 14px;margin:16px 8px 0 0;display:inline-block}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{border:2px solid var(--line);background:var(--card);padding:16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.pick.on{border-color:var(--hero);background:var(--soft)}.pick b{font-size:24px;display:block}.pick span{font-size:14px;color:var(--sub)}
+.tl{display:flex;align-items:center;gap:3px;margin:6px 0;font-size:11px}
+.tl b{width:64px;font-size:12px}.tl span{flex:1;text-align:center;padding:4px 0;border:1px solid var(--line)}
+.tl .v{background:var(--err);color:var(--bg);font-weight:700;border-color:var(--err)}
+.sw{overflow-x:auto;border:1px solid var(--line);margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--hero);color:#fff}td.sel,th.sel{outline:3px solid var(--blue);outline-offset:-3px}
+textarea,.in{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;font:inherit;background:var(--card);color:var(--ink)}
+textarea{min-height:64px}
+h3{font-size:16px;margin:18px 0 6px;color:var(--blue)}
+.pl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.pl .in{flex:1;min-width:110px}
+li{margin-bottom:4px}
+</style></head>
+<body><div class="wrap">
+<div class="top"><span>INVESTMENT BASICS — 投資の教室</span><span>DAY 4 — 個人ワーク</span></div>
+<div id="app"></div>
+<p class="hint">※ 教育シミュレーションです。物件・家計・金額はすべて架空の設定で、実際には買いません。入力はこの端末のブラウザに自動保存されます。</p>
+<button class="btn ghost" id="reset">最初からやり直す（A/Bの選び直し）</button>
+</div>
+<script>
+const K='day4-estate-v3',$=id=>document.getElementById(id);
+let S={route:null,pick:null,memo:'',i:0,a:{},c:{},redo:'',why:'',p1:'',p2:''};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const num=s=>{s=String(s==null?'':s).replace(/[−ー－]/g,'-').trim();return s===''||isNaN(Number(s))?null:Number(s)};
+const fm=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('ja-JP');
+const R={A:{n:1,s:'A：1室',name:'A：1室を買う'},B:{n:2,s:'B：2室',name:'B：2室を買う'}};
+const V=[4,7,9];
+const tl=(nm,n,vac)=>`<div class="tl"><b>${nm}</b>${Array.from({length:n},(_,k)=>`<span class="${vac.includes(k)?'v':''}">${k+1}</span>`).join('')}</div>`;
+
+function steps(r){
+  const n=R[r].n,B=n==2,s=[];
+  s.push({ch:'CHAPTER 06 — 満室の年',lead:'満室の年の計算です。',q:'満室の年、返済・管理・修理費を引いて、年間いくら残る？',hint:'家賃 126万円 − 返済 66万円 − 管理・維持など 30万円 − 修理費 10万円',f:[['1室あたりの残り',20],['持っている部屋の合計',20*n]],ex:'126 − 66 − 30 − 10 ＝ 20万円。'+(B?'2室なので 20万円 × 2室 ＝ 40万円。':'1室なので合計も 20万円。')+'将来の実際の結果を示すものではありません。'});
+  if(B)s.push({ch:'CHAPTER 07 — ５年目の前：ここまでに貯まったお金',lead:'1〜4年目は満室が続き、運営の収益が貯まっています。５年目に入る前に、一度数えておきましょう。',q:'５年目に入る前、使えるお金はいくら？',hint:'1年あたり 40万円（20万円 × 2室）が4年間。給与の余裕は年120万円。',f:[['4年間で貯まった収益（40万円 × 4年）',160],['貯まった収益 ＋ 給与の余裕120万円',280]],ex:'40 × 4 ＝ 160万円、160 ＋ 120 ＝ 280万円。この280万円が、５年目に使えるお金の目安です。次のページで、空室になった年の支払いと比べます。'});
+  s.push({ch:'CHAPTER 07 — ５年目の出来事',lead:'1〜4年目は満室が続きました。ところが５年目、'+(B?'２室とも':'１室が')+'空室に。空いた部屋の家賃はこの年 0円。返済・管理・維持など・修理費の支払いは続きます。',q:'５年目、給与の余裕（年120万円）で、空室の支払いをまかなえる？',hint:B?'空室 2室：96万円×2 ＋ 修理費 10万円×2':'空室 1室：96万円 ＋ 修理費 10万円',f:[['この年に払うお金',106*n],['給与の余裕120万円 − 支払い',120-106*n]].filter((x,j)=>!(B&&j==1)).concat(B?[['貯まった280万円 − 支払い',68]]:[]),ex:B?'給与の余裕だけでは 120 − 212 ＝ −92万円で足りません。月の支払い16万円は余裕10万円を超えるので、方針どおり<b>１室を売る</b>ことになります。ただ、貯まった収益があるので 280 − 212 ＝ 68万円が残り、この年は払えます。<br>では来年（６年目）もまた２室とも空室なら？ 支払い212万円に対し、使えるお金は 120 ＋ 68 ＝ 188万円で、<b>24万円足りません</b>。そこで、５年目の年末に１室を売って備えます（成立は年末）。※ 現実の判断は貯蓄や予備資金でも変わります。':'120 − 106 ＝ ＋14万円。月の支払い8万円は余裕10万円以内なので、給与の余裕で払えます → <b>持ち続けます</b>。※ 現実の判断は貯蓄や予備資金でも変わります。'});
+  if(B)s.push({ch:'CHAPTER 08 — ５年目の売却',lead:'５年目の年末、4,000万円で買った部屋が3,500万円で売れました。',q:'購入価格との差は？',hint:'売却価格 3,500万円 − 購入価格 4,000万円',f:[['購入価格との差',-500]],ex:'3,500 − 4,000 ＝ −500万円。これは「価格の差」で、手元に残るお金ではありません。実際の手取りは、売却価格からローンの残り・仲介手数料・税金を引いて決まります（この教材では設定していないので計算しません）。'});
+  s.push({ch:'CHAPTER 09〜10 — 10年間の運営のお金',lead:B?'10年間の記録です。Bは売った部屋（５年目まで）と残した部屋（10年間）を合わせて数えます。':'10年間の記録です。Aの空室は 5・8・10年目の3年です。',vis:B?tl('残す部屋',10,V)+tl('売る部屋',5,[4])+'<p class="hint">赤＝空室の年。売る部屋は５年目の年末に売却（6年目以降は持たない）。</p>':tl('A（1室）',10,V)+'<p class="hint">赤＝空室の年</p>',q:'10年間で、運営のお金はいくら残った？',hint:'入居の年は 1室 ＋20万円、空室の年は 1室 −106万円。年数をかけて合計します。',f:[['入居の年（'+(B?11:7)+'年 × 20万円）',B?220:140],['空室の年（'+(B?4:3)+'年 × −106万円）',B?-424:-318],['10年間の合計',B?-204:-178]],ex:(B?'220 − 424 ＝ −204万円。空室の割合は 4 ÷ 15 ≒ 26.7％（２室の保有年数の合計15年のうち空室4年）。':'140 − 318 ＝ −178万円。空室の割合は 3 ÷ 10 ＝ 30％。')+'どちらの選択でも運営収支はマイナス。空室の年の影響が大きく出ました。売却価格の差は含みません。'});
+  return s;
+}
+
+function start(){
+  return `<div class="ch">CHAPTER 04 — 最初の選択</div><h2>Question</h2>
+  <p class="q">あなたは、どちらを買いますか？</p>
+  <div class="cards2"><button class="pick ${S.pick=='A'?'on':''}" data-p="A"><b>A　１室を買う</b><span>4,000万円 × 1室</span><br><span>満室時の家賃予定：1室につき年間126万円（支出を引く前）</span></button>
+  <button class="pick ${S.pick=='B'?'on':''}" data-p="B"><b>B　２室を買う</b><span>4,000万円 × 2室 ＝ 8,000万円</span><br><span>満室時の家賃予定：1室につき年間126万円（支出を引く前）</span></button></div>
+  <p class="hint">※ 家賃予定は「満室なら」の金額で、約束ではありません。</p>
+  <h3>選んだ理由をメモ</h3><textarea id="memo">${S.memo}</textarea>
+  <button class="btn" id="go" ${S.pick?'':'disabled'}>この選択で進む</button>
+  <p class="hint">進むと A / B の流れが分かれます。選び直すときは、下の「最初からやり直す」を押します。</p>
+  <details><summary class="hint">家計とワークのルール（スライドのまとめ）</summary><ul class="hint">
+  <li>手取り30万円 − 生活費20万円 ＝ 毎月の余裕10万円（年間120万円）。頭金・諸費用・予備資金は別に準備済み。</li>
+  <li>期間は10年間・1年単位。1室4,000万円。Aは1室、Bは同じ部屋を2室。条件は10年間変わりません。</li>
+  <li>1室あたり年間：家賃126万円（満室のみ）／返済66万円／管理・維持など30万円／修理費10万円。空室でも返済と管理・維持などは払います（年96万円）。</li>
+  <li>売却の方針：家賃が入らない期間の支払いが給与の余裕（月10万円）を超えたら、1室を売る。売却はその年の年末に成立。売却時の税金・諸費用は省略。</li></ul></details>`;
+}
+
+function question(s,i,L){
+  const done=S.c[i];
+  const rows=s.f.map((f,j)=>{const k=i+'_'+j,v=S.a[k]==null?'':S.a[k],n=num(v),ok=done&&n!==null&&Math.abs(n-f[1])<1e-9;
+    return `<div class="row"><label for="${k}">${f[0]}</label><input id="${k}" type="number" step="any" value="${v}" ${done?'readonly':''}><u>万円</u></div>`+(done?`<p class="hint ${ok?'ok':'err'}">${ok?'✓ 正解':'✗ 正解は '+fm(f[1])+' 万円'}</p>`:'')}).join('');
+  return `<div class="bar"><i style="width:${(i+1)/(L+2)*100}%"></i></div>
+  <div class="ch">${s.ch}｜STEP ${i+1} / ${L+2}</div><h2>Question</h2><p class="q">${s.q}</p>
+  <div class="grid"><div class="hero"><div class="s">あなたの選択</div><div class="big">${R[S.route].s}</div><hr><div class="l">${s.lead}</div></div>
+  <div class="panel">${s.vis||''}<p class="hint">${s.hint}</p>${rows}
+  ${done?`<div class="ex">${s.ex}</div><button class="btn" id="next">次へ</button>`:`<button class="btn" id="chk" disabled>答え合わせ</button>`}
+  </div></div><button class="btn ghost" id="back">← 戻る</button>`;
+}
+
+function result(L){
+  const r=S.route,c=x=>r==x?' class="sel"':'';
+  return `<div class="bar"><i style="width:${(L+1)/(L+2)*100}%"></i></div><div class="ch">CHAPTER 11 — 結果｜STEP ${L+1} / ${L+2}</div><h2>各ルートの結果</h2>
+  <p class="hint">あなたの選択：${R[r].name}（枠で囲んだ列）。もう一方は、選ばなかった場合の参考です。</p>
+  <div class="sw"><table><thead><tr><th>項目</th><th${c('A')}>A：１室を買った</th><th${c('B')}>B：２室を買った</th></tr></thead><tbody>
+  <tr><td>10年間の運営収支（返済・維持費・修理費を引いた金額）</td><td${c('A')}>−178万円</td><td${c('B')}>−204万円</td></tr>
+  <tr><td>売却価格と購入価格の差（費用等を除く）</td><td${c('A')}>未売却（含み損益は数えない）</td><td${c('B')}>−500万円</td></tr>
+  <tr><td>売却の方針による売却</td><td${c('A')}>なし</td><td${c('B')}>５年目の年末に１室を売却</td></tr>
+  <tr><td>10年目の終わりに持っている部屋</td><td${c('A')}>１室</td><td${c('B')}>１室</td></tr></tbody></table></div>
+  <p class="hint">返済には元金が含まれます。運営収支と売却価格差を単純に足した数字は、投資全体の損益ではありません。残債・初期費用・税金・保有中の物件価値などは別途確認します。</p>
+  <button class="btn" id="next">ふりかえりへ</button><button class="btn ghost" id="back">← 戻る</button>`;
+}
+
+function reflect(L){
+  const o=(k,l)=>`<button class="pick ${S.redo==k?'on':''}" data-r="${k}"><b>${l}</b></button>`;
+  return `<div class="bar"><i style="width:100%"></i></div><div class="ch">CHAPTER 12〜13 — ふりかえり｜STEP ${L+2} / ${L+2}</div><h2>Question</h2>
+  <p class="q">結果を見た今、もう一度選ぶならどうしますか？</p>
+  <p class="hint">最初の選択：${R[S.route].name}${S.memo?'／メモ：'+S.memo.replace(/</g,'&lt;'):''}</p>
+  <div class="cards2" style="grid-template-columns:repeat(3,1fr)">${o('A','A（１室）')}${o('B','B（２室）')}${o('N','今は買わない')}</div>
+  <p class="hint">どれを選んでもOKです。最初の選択と同じでも、変えても構いません。</p>
+  <h3>そう考えた理由をメモ</h3><textarea id="why">${S.why}</textarea>
+  <h3>長い期間と、売る場面まで考える</h3><ol class="hint"><li>購入価格：いくらで買うのか</li><li>借入条件：借入金額・金利・返済期間</li><li>空室・修理：家賃が入らない年を、家計で支えられるか</li><li>売却後の手残り：残債・費用・税金を引くといくらか</li></ol>
+  <p class="hint">管理費・修繕積立金の毎月の負担や修繕の計画も、購入前に把握しておきたい情報です。１室なら安全・２室なら危険、という話ではありません。条件を確かめる順番を練習しました。</p>
+  <h3>自分への約束</h3><div class="pl">私は<input class="in" id="p1" value="${S.p1.replace(/"/g,'&quot;')}">だけで決めず、必ず<input class="in" id="p2" value="${S.p2.replace(/"/g,'&quot;')}">を確認します。</div>
+  <p class="q">全４回、おつかれさまでした。</p><button class="btn ghost" id="back">← 戻る</button>`;
+}
+
+function render(){
+  let h;
+  if(!S.route){h=start()}
+  else{const st=steps(S.route),L=st.length;if(S.i>L+1)S.i=L+1;
+    h=S.i<L?question(st[S.i],S.i,L):S.i==L?result(L):reflect(L)}
+  $('app').innerHTML=h;bind();
+}
+function bind(){
+  const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.pick=b.dataset.p;save();render()});
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.redo=b.dataset.r;save();render()});
+  const t=(id,k)=>{const e=$(id);if(e)e.oninput=()=>{S[k]=e.value;save()}};
+  t('memo','memo');t('why','why');t('p1','p1');t('p2','p2');
+  on('go',()=>{S.route=S.pick;S.i=0;save();render();scrollTo(0,0)});
+  on('next',()=>{S.i++;save();render();scrollTo(0,0)});
+  on('back',()=>{if(S.i>0)S.i--;save();render();scrollTo(0,0)});
+  if(S.route){const st=steps(S.route),s=st[S.i];
+    if(s&&!S.c[S.i]){
+      const ins=s.f.map((_,j)=>$(S.i+'_'+j)),chk=$('chk');
+      const calc=()=>{chk.disabled=!ins.every(e=>num(e.value)!==null)};
+      ins.forEach((e,j)=>e.oninput=()=>{S.a[S.i+'_'+j]=e.value;save();calc()});calc();
+      chk.onclick=()=>{S.c[S.i]=1;save();render()};
+    }}
+}
+$('reset').onclick=()=>{if(confirm('これまでの記録をすべて消して、最初（A/Bの選択）からやり直しますか？')){S={route:null,pick:null,memo:'',i:0,a:{},c:{},redo:'',why:'',p1:'',p2:''};save();render();scrollTo(0,0)}};
+render();
+</script></body></html>

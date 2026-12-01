@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DAY 4 不動産ワーク（10年＋10年）</title>
+<style>
+:root{--bg:#fff;--ink:#0F2438;--blue:#006BA6;--sub:#6B7C8F;--line:#CBD5E1;--soft:#EAF4FA;--card:#fff;--hero:#006BA6;--err:#B42318;--ok:#157347;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F2438;--ink:#F1F5F9;--blue:#5BB6E8;--sub:#9FB1C4;--line:#334A63;--soft:#14324A;--card:#12293F;--err:#FDA29B;--ok:#6EE7A8}}
+:root[data-theme="dark"]{--bg:#0F2438;--ink:#F1F5F9;--blue:#5BB6E8;--sub:#9FB1C4;--line:#334A63;--soft:#14324A;--card:#12293F;--err:#FDA29B;--ok:#6EE7A8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub);padding:12px 0;border-bottom:2px solid var(--line);letter-spacing:.05em}
+.ch{color:var(--blue);font-weight:700;margin:18px 0 0;font-size:14px}
+h2{font-size:clamp(32px,8vw,48px);margin:0 0 12px;line-height:1.2;padding-bottom:10px;position:relative}
+h2:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;background:var(--blue)}
+h3{font-size:16px;margin:18px 0 6px;color:var(--blue)}
+.q{text-align:center;font-weight:700;font-size:clamp(16px,3.6vw,22px);margin:14px 0}
+.bar{height:6px;background:var(--line);margin:10px 0}.bar i{display:block;height:100%;background:var(--hero);transition:width .6s}
+.cards,.cards2{display:grid;gap:10px}.cards{grid-template-columns:1fr 1fr}.cards2{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.cards2{grid-template-columns:1fr}}
+.card{background:var(--hero);color:#fff;padding:14px 18px}.card .s{color:#BAE0F3;font-size:13px}.card .n{font-size:28px;font-weight:700}
+.card.bad{background:var(--err);color:var(--bg)}
+.pick{border:2px solid var(--line);background:var(--card);padding:16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.pick.on{border-color:var(--hero);background:var(--soft)}.pick b{font-size:22px;display:block}.pick span{font-size:14px;color:var(--sub)}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:4px;background:var(--hero);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.skip{background:#0F2438;border:2px solid var(--blue);font-size:18px;letter-spacing:.08em}
+.btn.ghost{background:none;color:var(--sub);border:1px solid var(--line);font-weight:400;font-size:13px;width:auto;padding:8px 14px;margin:14px 8px 0 0;display:inline-block}
+.hint{font-size:13px;color:var(--sub);margin:4px 0 8px}
+.ex{background:var(--soft);padding:12px 14px;margin-top:10px;font-size:14px;border-left:4px solid var(--hero)}
+.badge{display:inline-block;font-size:30px;font-weight:700;padding:6px 22px;color:#fff;margin:6px 0}
+.badge.full{background:var(--ok);color:var(--bg)}.badge.vac{background:var(--err);color:var(--bg)}
+.br{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.br div{background:var(--soft);height:14px}.br i{display:block;height:100%;animation:gr .8s}.br .g{background:var(--ok)}.br .r{background:var(--err)}
+.br b{text-align:right}
+.svg{width:100%;height:auto;margin-top:8px}
+.ln{fill:none;stroke-width:2;opacity:.5;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s forwards}.ln.hi{stroke-width:3.5;opacity:1}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin:4px 0}.lg i{display:inline-block;width:10px;height:10px;margin-right:4px}.lg .b{font-weight:700}
+.sw{overflow-x:auto;border:1px solid var(--line);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}
+th{background:var(--hero);color:#fff}tr.sel td{background:var(--soft);font-weight:700}
+textarea{width:100%;min-height:64px;padding:10px;border:1px solid var(--line);border-radius:4px;font:inherit;background:var(--card);color:var(--ink)}
+.alert{background:var(--err);color:var(--bg);padding:12px 14px;margin:12px 0;font-weight:700}
+.pop{animation:pop .5s}.shake{animation:sh .5s}.glow{animation:gl 1s}.flash{animation:fl 1s}
+.ov{position:fixed;inset:0;background:#0F2438;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9;overflow:hidden}
+.ov:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.1) 40px 42px);animation:mv .35s linear infinite}
+.ov .sl{position:relative;font-size:22px;letter-spacing:.2em;color:#BAE0F3}.ov .yc{position:relative;font-size:72px;font-weight:700}
+.story .sc{line-height:1.9}.story .sc p{font-size:16px}
+.fin{background:var(--soft);padding:16px;border-left:4px solid var(--hero);margin:16px 0;font-size:16px;line-height:1.9}.fin b{color:var(--blue)}
+.endc{text-align:center;padding:60px 4px;position:relative}.endc .t{font-size:clamp(20px,6vw,34px);font-weight:700;white-space:nowrap;animation:pop .7s .1s both}.shock{position:absolute;left:50%;top:92px;width:20px;height:20px;margin:-10px;border-radius:50%;border:4px solid var(--hero);animation:sk 1.4s .15s ease-out both;pointer-events:none}.shock:after{content:'';position:absolute;inset:-4px;border-radius:50%;border:3px solid #F5B301;animation:sk 1.4s .45s ease-out both}
+.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}.cf i{position:absolute;left:50%;top:230px;animation:fly 2.4s cubic-bezier(.15,.7,.3,1) forwards}.fl2{position:absolute;inset:0;background:radial-gradient(circle at 50% 230px,rgba(255,255,255,.95),rgba(245,179,1,.35) 30%,transparent 60%);animation:fa .9s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:1}55%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 340px)) rotate(var(--r));opacity:0}}
+@keyframes sk{0%{transform:scale(1);opacity:1}100%{transform:scale(34);opacity:0}}@keyframes fa{0%{opacity:1}100%{opacity:0}}.endc p{font-size:18px;animation:up .8s .5s both}.endc .st{font-size:56px;animation:pop .8s .2s both}
+.sc{border-left:4px solid var(--hero);padding:4px 0 4px 14px;margin:20px 0;animation:up .7s both}
+.sc .tag{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.12em}
+.sc p{font-size:16px;margin:6px 0}.sc .big{font-size:44px;font-weight:700;line-height:1.2}
+.sc .q2{font-size:20px;font-weight:700;margin:8px 0}
+.sc .ring{display:inline-block;font-size:44px;animation:rg .5s 3 .3s}
+.pm div{background:var(--soft);padding:10px 14px;margin:8px 0;border-left:4px solid var(--ok);font-weight:700;animation:up .6s both}
+.cmp{display:grid;grid-template-columns:96px 1fr 76px;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+.cmp .t{background:var(--soft);height:22px}.cmp .t i{display:block;height:100%;animation:gr 1.2s both}.cmp b{text-align:right;font-size:15px}
+.gap{background:var(--err);color:var(--bg);padding:14px 16px;margin:12px 0;animation:pop .6s .9s both}.gap .n{font-size:34px;font-weight:700}
+.end{background:var(--soft);padding:14px 16px;border-left:4px solid var(--hero);margin:16px 0;font-weight:700}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rg{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes gr{from{width:0}}@keyframes dr{to{stroke-dashoffset:0}}@keyframes mv{to{background-position:-84px 0}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes gl{0%{box-shadow:0 0 0 0 rgba(21,115,71,.7)}100%{box-shadow:0 0 0 26px rgba(21,115,71,0)}}
+@keyframes fl{0%,40%{filter:brightness(1.6)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln{stroke-dashoffset:0}}
+</style></head>
+<body><div class="wrap">
+<div class="top"><span>INVESTMENT BASICS — 投資の教室</span><span>DAY 4 — 個人ワーク</span></div>
+<div id="app"></div>
+<p class="hint">※ 教育シミュレーションです。物件・家計・金額はすべて架空の設定で、実際には買いません。進み具合はこの端末のブラウザに自動保存されます。</p>
+<button class="btn ghost" id="reset">最初からやり直す</button>
+</div>
+<script>
+const K='day4-estate-v4',$=id=>document.getElementById(id),V=[5,8,10,15,18,20];
+const fm=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ja-JP');
+let S={r:null,pick:null,hist:[],rev:false,dec:null,phase:'start',why:'',hint:false};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const RT={Ah:{n:'A：1室を持ち続ける',rm:y=>1},Ab:{n:'A：5年目に2室目を買い足す',rm:y=>y<=5?1:2},Bs:{n:'B：5年目に1室を売る',rm:y=>y<=5?2:1},Bh:{n:'B：2室とも持ち続ける',rm:y=>2}};
+const COL={Ah:'#0284C7',Ab:'#7C3AED',Bs:'#D97706',Bh:'#DC2626'},KEYS=Object.keys(RT);
+const key=()=>S.r=='A'?(S.dec=='buy'?'Ab':'Ah'):(S.dec=='sell'?'Bs':'Bh');
+const gk=()=>S.dec?key():(S.r=='A'?'Ah':'Bh');
+const rm=y=>S.dec?RT[key()].rm(y):(S.r=='A'?1:2);
+function step(c,n,vac){if(vac){const p=106*n,u=Math.min(84,p),f=p-u;return{vac,n,net:-p,tax:0,use:u,from:f,cash:c-f}}const g=20*n,t=g*.2;return{vac,n,net:g,tax:t,use:0,from:0,cash:c+g-t}}
+function run(k,to){let c=200,o=[{y:0,cash:200}];for(let y=1;y<=to;y++){const s=step(c,RT[k].rm(y),V.includes(y));s.y=y;c=s.cash;o.push(s)}return o}
+const repaid=(k,to)=>{let s=0;for(let y=1;y<=to;y++)s+=66*RT[k].rm(y);return s};
+const ys=(k,to)=>{let f=0,v=0;for(let y=1;y<=to;y++){const n=RT[k].rm(y);if(V.includes(y))v+=n;else f+=n}return{f,v,r:(86*f-40*v)/(4000*(f+v))*100}};
+const yp=(k,to)=>ys(k,to).r.toFixed(2)+'%';
+const ycalc=(k,to)=>{const q=ys(k,to);return `<div class="ex"><b>実質利回り</b> ＝ 家賃から管理費・修繕費を引いた額 ÷ 購入価格<br>満室の1室：（126 − 30 − 10）÷ 4,000 ＝ <b>2.15%</b><br>空室の1室：（0 − 30 − 10）÷ 4,000 ＝ −1.00%<br>${to}年間の平均：（86×${q.f} − 40×${q.v}）÷（4,000×${q.f+q.v}）＝ <b>${yp(k,to)}</b>（年あたり）<br><span style="color:var(--sub)">※ 数字は1室あたり・万円。ローン返済は経費に入れません。</span></div>`};
+const shortAt=k=>{const s=run(k,20).find(s=>s.cash<0);return s?s.y:0};
+function chart(keys,upto,xmax,hi){
+  const D=keys.map(k=>[k,run(k,upto)]),all=D.flatMap(([,d])=>d.map(s=>s.cash)),mx=Math.max(...all,250),mn=Math.min(...all,0);
+  const X=y=>34+y/xmax*316,Y=v=>10+(mx-v)/(mx-mn)*160;
+  let h=`<svg viewBox="0 0 360 200" class="svg"><line x1="34" x2="350" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--sub)" stroke-dasharray="3"/><text x="2" y="${Y(0)+4}" font-size="10" fill="var(--sub)">0</text><text x="2" y="${Y(mx)+10}" font-size="10" fill="var(--sub)">${Math.round(mx)}</text>`;
+  for(let y=0;y<=xmax;y+=xmax/2)h+=`<text x="${X(y)}" y="192" font-size="10" text-anchor="middle" fill="var(--sub)">${y}年</text>`;
+  D.forEach(([k,d])=>h+=`<path pathLength="1" class="ln ${k==hi?'hi':''}" stroke="${COL[k]}" d="M${d.map(s=>X(s.y)+','+Y(s.cash)).join('L')}"/>`);
+  h+='</svg>';
+  return h+`<div class="lg">${keys.map(k=>`<span class="${k==hi?'b':''}"><i style="background:${COL[k]}"></i>${RT[k].n}</span>`).join('')}</div>`;
+}
+const hd=(c,t)=>`<div class="ch">${c}</div><h2>${t}</h2>`;
+const prog=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+const bar=(l,v,m,c)=>`<div class="br"><span>${l}</span><div><i class="${c}" style="width:${Math.min(100,v/m*100)}%"></i></div><b>${fm(v)}</b></div>`;
+const cd=(s,n,x)=>`<div class="card ${x||''}"><div class="s">${s}</div><div class="n">${n}</div></div>`;
+const tbl=to=>`<div class="sw"><table><thead><tr><th>道</th><th>手元のお金</th><th>返済した元本</th><th>実質利回り</th></tr></thead><tbody>${KEYS.map(k=>`<tr class="${k==gk()?'sel':''}"><td>${RT[k].n}</td><td>${fm(run(k,to)[to].cash)}万円</td><td>${fm(repaid(k,to))}万円</td><td>${yp(k,to)}</td></tr>`).join('')}</tbody></table></div>`;
+
+function start(){return `${hd('CHAPTER 04 — 最初の選択','Question')}<p class="q">あなたは、どちらを買いますか？</p>
+<div class="cards2"><button class="pick ${S.pick=='A'?'on':''}" data-p="A"><b>A　１室を買う</b><span>4,000万円 × 1室</span></button><button class="pick ${S.pick=='B'?'on':''}" data-p="B"><b>B　２室を買う</b><span>4,000万円 × 2室 ＝ 8,000万円</span></button></div>
+<button class="btn" id="go" ${S.pick?'':'disabled'}>この選択で、1年目から始める</button>
+<h3>ルール</h3><ul class="hint"><li>頭金・諸費用は0円の設定。返済は利息なしで、1室につき年66万円です。</li>
+<li>1室あたり、家賃126万円 − 返済66万円 − 管理・維持など30万円 − 修理費10万円。満室の年は ＋20万円、空室の年は −106万円。</li>
+<li>貯金は200万円からスタート。給与の余裕は月7万円（年84万円）です。空室の年は、まず余裕で払い、足りない分を貯金から出します（余裕は貯めません）。</li>
+<li>満室の年の利益には、税金20％がかかります（赤字の年は0）。</li>
+<li>何年目に空室になるかは、進めてみるまで分かりません（全員同じ条件です）。</li>
+<li>5年目の終わりに、Aは「2室目を買い足すか」、Bは「1室を売るか」を選びます。</li></ul>`}
+
+function yearView(){
+  const L=S.hist.length,y=S.rev?L:L+1,s=S.rev?S.hist[L-1]:null,before=(S.rev?(L>1?S.hist[L-2].cash:200):(L?S.hist[L-1].cash:200));
+  let h=prog(y/10*100)+hd(`CHAPTER 05 — 10年間の記録｜${RT[gk()].n}`,`${y}年目`);
+  if(!s)return h+`<p class="q">いま持っている部屋は ${rm(y)}室です。この年は、どうなる？</p><div class="cards">${cd('いまの手元のお金',fm(before)+' 万円')}${cd('持っている部屋',rm(y)+' 室')}</div><button class="btn" id="adv">${y}年目を進める ▶</button>`;
+  const n=s.n,rent=s.vac?0:126*n;
+  h+=`<div class="badge ${s.vac?'vac shake':'full pop'}">${s.vac?'空室…':'満室'}</div>`+bar('家賃',rent,252,'g')+bar('支出',106*n,252,'r');
+  h+=`<div class="ex">${s.vac?`支払い ${106*n}万円 → 給与の余裕で ${s.use}万円 ＋ 貯金から ${s.from}万円`:`部屋の収支 ＋${20*n}万円 − 税20％ ${s.tax}万円 ＝ ＋${20*n-s.tax}万円（貯金へ）`}</div>`;
+  const pf=s.vac?-106*n:20*n-s.tax;
+  h+=`<div class="cards" style="margin-top:12px">${cd('利益（税引き後）',(pf>0?'＋':'')+fm(pf)+' 万円',s.vac?'bad':'glow')}${cd('手元のお金',`<span data-from="${before}" data-to="${s.cash}">${fm(s.cash)} 万円</span>`,s.cash<0?'bad':'')}</div><p class="hint">持っている部屋：${n}室${s.vac?`（赤字のうち、給与の余裕で ${s.use}万円、貯金から ${s.from}万円を払いました）`:`（税金 ${s.tax}万円を引いた利益が、貯金に入ります）`}</p>`;
+  h+=chart([gk()],L,10,gk());
+  return h+`<button class="btn" id="nxt">${y==5?'5年目の終わりの判断へ':y==10?'10年間の結果へ':(y+1)+'年目へ'}</button>`;
+}
+function decide(){
+  const c=S.hist[4].cash,A=S.r=='A',b=(v,t,s)=>`<button class="pick" data-d="${v}"><b>${t}</b><span>${s}</span></button>`;
+  return `${prog(50)}${hd('CHAPTER 06 — 5年目の終わり','Question')}<p class="q">${A?'2室目を買い足しますか？':'1室を売りますか？'}</p>
+<div class="cards">${cd('いまの手元のお金',fm(c)+' 万円')}${cd('持っている部屋',(A?1:2)+' 室')}</div>
+<div class="cards2" style="margin-top:12px">${A?b('buy','買い足す','4,000万円の部屋をもう1室（頭金・諸費用は0円）')+b('no','買い足さない','1室のまま持ち続ける'):b('sell','1室を売る','3,500万円で売却。購入価格との差は −500万円')+b('keep','売らない','2室とも持ち続ける')}</div>
+<button class="btn ghost" id="hint">ヒントを${S.hint?'閉じる':'見る'}</button>
+${S.hint?`<div class="ex">・空室の年の支払い：1室 106万円、2室 212万円。給与の余裕（年84万円）で足りない分は貯金から出ます。<br>・満室の年に残るお金（税引き後）：1室 16万円、2室 32万円。<br>・空室は、この先もあるかもしれません。<br>・${A?'買い足すと、返済も毎年66万円増えます。':'売ると、購入価格との差 −500万円が確定します。'}</div>`:''}`;
+}
+function r10(){
+  const k=gk(),c=run(k,10)[10].cash;
+  return `${prog(100)}${hd('CHAPTER 07 — 10年間の結果',RT[k].n)}<div class="cards">${cd('10年目の手元のお金',`<span data-from="200" data-to="${c}">${fm(c)} 万円</span>`)}${cd('返済した元本',fm(repaid(k,10))+' 万円')}</div>
+${chart(KEYS,10,10,k)}${tbl(10)}${ycalc(k,10)}<p class="hint">売った場合は、購入価格との差 −500万円が別にかかります。物件の価値の変化は含めていません。</p>
+<h3>ふりかえり：選んだ理由と、今ならどうする？</h3><textarea id="why">${S.why}</textarea>
+<button class="btn skip" id="skip">10年後へスキップ ▶▶</button><button class="btn ghost" id="back">← 10年目に戻る</button>`;
+}
+function r20(){
+  const k=gk(),c=run(k,20)[20].cash,sh=shortAt(k);
+  return `${prog(100)}${hd('CHAPTER 08 — 20年後',RT[k].n)}${sh?`<div class="alert shake">⚠ ${sh}年目に、貯金がマイナスになりました。貯金だけでは払えない状態です。実際には、借入や物件の売却が必要になります。</div>`:''}
+<div class="cards">${cd('20年目の手元のお金',`<span data-from="${run(k,10)[10].cash}" data-to="${c}">${fm(c)} 万円</span>`,c<0?'bad flash':'glow')}${cd('返済した元本',fm(repaid(k,20))+' 万円')}</div>
+${chart(KEYS,20,20,k)}${tbl(20)}${ycalc(k,20)}
+<p class="hint">11〜20年目も、15・18・20年目に空室になる設定です。利息なし・物件の価値は含めていません（売った場合の −500万円も別です）。手元のお金がマイナスの道は、20年の間に資金が足りなくなっています。</p>
+<button class="btn skip" id="story" style="font-size:16px;letter-spacing:.04em">実際にあった話を読む ▶</button><button class="btn ghost" id="back">← 10年目に戻る</button>`;
+}
+const cmp=(l,v,c,d)=>`<div class="cmp"><span>${l}</span><div class="t"><i style="width:${v/3500*100}%;background:${c};animation-delay:${d}s"></i></div><b data-to="${v}" data-from="0">${fm(v)} 万円</b></div>`;
+const SC=[
+()=>`<div class="tag">SCENE 1　ある日の電話</div><span class="ring">📞</span><p>Aさんは会社員。ある日、職場に1本の電話がかかってきました。</p><p class="q2">「不動産を持つこと、家賃収入に興味はないですか？」</p><p>ワンルームマンション投資の話でした。毎日の仕事に追われる中で、「働かなくても入ってくるお金」という言葉は、とても魅力的に聞こえました。話を聞くうちに、「節税にもなる」「不労収入になる」という説明に、心が動いていきました。</p>`,
+()=>`<div class="tag">SCENE 2　購入</div><p>話を聞いたAさんは、横浜の新築ワンルームマンションを買うことにしました。</p><div class="big"><span data-to="3500" data-from="0">3,500 万円</span></div><p>1室の値段です。大きな買い物ですが、「家賃で返していけるなら」と考えました。</p>`,
+()=>`<div class="tag">SCENE 3　2つの約束</div><p>不動産会社は、Aさんが気にしていた不安に、こう答えました。</p><div class="pm"><div style="animation-delay:.3s">① 5年間は、家賃を保証します（サブリース）<br><span style="font-weight:400;font-size:14px">空室になっても大丈夫、と言われました</span></div><div style="animation-delay:.9s">② 5年後には、3,500万円で買い取ります<br><span style="font-weight:400;font-size:14px">買ったときと同じ値段で売れる、という説明でした</span></div></div><p>「空室の心配も、売るときの心配もない」。Aさんは、そう受け取りました。</p>`,
+()=>`<div class="tag">SCENE 4　5年後の計算</div><p>買ったときの計算では、5年たてばローンの残りは3,150万円ほどになるはずでした。</p>${cmp('売れる値段',3500,'var(--hero)',.2)}${cmp('ローン残り',3150,'#D97706',.8)}<p>3,500万円で売れれば、ローンは返せる。そういう計算でした。</p>`,
+()=>`<div class="tag">SCENE 5　もう払えない</div><p>5年がたちました。Aさんは、これ以上ローンを払い続けるのが苦しくなっていました。</p><p>「売ってしまおう」。Aさんは、インターネットで見つけた複数の不動産会社に、価格の査定を頼みました。</p><p class="q2">さて、いくらで売れる？</p>`,
+()=>`<div class="tag">SCENE 6　査定の結果</div><p>返ってきた金額のうち、いちばん高いところでも……</p>${cmp('当初の値段',3500,'var(--hero)',.1)}${cmp('査定の最高額',2500,'#D97706',.6)}${cmp('ローン残り',3300,'var(--err)',1.1)}<p>ローンの残りは、想定していた3,150万円よりも多い、3,300万円以上ありました。</p><div class="gap"><div>売っても、ローンが残る金額</div><div class="n"><span data-to="800" data-from="0">800 万円</span>超</div></div>`,
+()=>`<div class="tag">SCENE 7　売っても、売らなくても</div><p>売れば、800万円を超える借金だけが残ります。売らなければ、毎月の持ち出しが続きます。</p><div class="end">Aさんは「売っても、売らなくても苦しい」という場所に立っていました。</div><p>これは、あなたの今日のワークと同じ形です。<br>・空室の年は、家賃が入らないのに返済は続く（15・18・20年目）<br>・売ると、購入価格との差が出る（−500万円）</p><p class="q2">もし契約の前にAさんと会えたら、何を確認するように言いますか？</p><textarea id="swhy" placeholder="例：保証の期限は？ 5年後の買取は、書面に書いてある？">${S.sw||''}</textarea><p class="hint">※ 実際にあった事例をもとにした話です（出典：horishin blog）。数字は記事のとおりで、場面の描写は読みやすくするために書き足しています。個別の例であり、すべての人がこうなるわけではありません。</p>`];
+function story(){
+  const n=Math.min(S.sc||0,SC.length-1),last=n==SC.length-1;
+  return `${prog(100)}<div class="story">${SC.slice(0,n+1).map((f,i)=>`<div class="sc" id="sc${i}">${f()}</div>`).join('')}</div>
+${last?`<button class="btn" id="done">完了</button>`:`<button class="btn" id="more">つづき ▶</button>`}<button class="btn ghost" id="sback">← 20年後の結果に戻る</button>`;
+}
+function endv(){return `<div class="endc"><div class="shock"></div><div class="st">🎓</div><div class="t">DAY 4 おつかれさまでした</div><p>次からは、オンデマンド講義のフェーズに移行します。<br>楽しみにしててください！</p></div><button class="btn ghost" id="replay">✨ もう一度</button><button class="btn ghost" id="eback">← もどる</button>`}
+function burst(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const o=document.createElement('div');o.className='cf';const C=['#006BA6','#5BB6E8','#F5B301','#E8590C','#157347','#7C3AED','#fff'];
+  for(let i=0;i<90;i++){const e=document.createElement('i'),a=Math.random()*Math.PI*2,d=110+Math.random()*(innerWidth*.55);
+    e.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-60}px;--r:${Math.random()*900-450}deg;background:${C[i%C.length]};animation-delay:${Math.random()*.25}s;width:${6+Math.random()*7}px;height:${10+Math.random()*10}px`;o.appendChild(e)}
+  const f=document.createElement('div');f.className='fl2';o.appendChild(f);
+  document.body.appendChild(o);setTimeout(()=>o.remove(),3200)}
+function cu(){document.querySelectorAll('[data-to]').forEach(e=>{const t=+e.dataset.to,f=+e.dataset.from||0,t0=performance.now(),tick=n=>{const p=Math.min(1,(n-t0)/900);e.textContent=fm(f+(t-f)*p)+' 万円';if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+function skip(){const o=document.createElement('div');o.className='ov';o.innerHTML='<div class="sl">TIME SKIP ▶▶</div><div class="yc" id="yc">10年目</div>';document.body.appendChild(o);let y=10;const t=setInterval(()=>{y++;$('yc').textContent=y+'年目';if(y>=20){clearInterval(t);setTimeout(()=>{o.remove();S.phase='r20';save();render();scrollTo(0,0)},500)}},280)}
+
+function render(){
+  const p=S.phase;$('app').innerHTML=!S.r?start():p=='year'?yearView():p=='decide'?decide():p=='r10'?r10():p=='story'?story():p=='end'?endv():r20();bind();cu();if(p=='end')setTimeout(burst,250);
+}
+function bind(){
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=()=>{f();save();render();scrollTo(0,0)}};
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.pick=b.dataset.p;save();render()});
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.dec=b.dataset.d;S.phase='year';S.hint=false;save();render();scrollTo(0,0)});
+  on('go',()=>{S.r=S.pick;S.phase='year'});
+  on('adv',()=>{const L=S.hist.length,c=L?S.hist[L-1].cash:200,s=step(c,rm(L+1),V.includes(L+1));s.y=L+1;S.hist.push(s);S.rev=true});
+  on('nxt',()=>{S.rev=false;const L=S.hist.length;if(L==5&&!S.dec)S.phase='decide';else if(L==10)S.phase='r10'});
+  const hb=$('hint');if(hb)hb.onclick=()=>{S.hint=!S.hint;save();render()};
+  on('back',()=>{S.phase=S.phase=='r20'?'r10':'year';S.rev=true});
+  on('story',()=>{S.phase='story';S.sc=0});
+  on('sback',()=>{S.phase='r20'});
+  const mo=$('more');if(mo)mo.onclick=()=>{S.sc=(S.sc||0)+1;save();render();const e=$('sc'+S.sc);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})};
+  const sw=$('swhy');if(sw)sw.oninput=()=>{S.sw=sw.value;save()};
+  on('done',()=>{S.phase='end'});
+  on('eback',()=>{S.phase='story'});
+  const rb=$('replay');if(rb)rb.onclick=burst;
+  const sk=$('skip');if(sk)sk.onclick=skip;
+  const w=$('why');if(w)w.oninput=()=>{S.why=w.value;save()};
+}
+$('reset').onclick=()=>{if(confirm('これまでの記録をすべて消して、最初（A/Bの選択）からやり直しますか？')){S={r:null,pick:null,hist:[],rev:false,dec:null,phase:'start',why:'',hint:false};save();render();scrollTo(0,0)}};
+render();
+</script></body></html>

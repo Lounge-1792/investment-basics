@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ほしぞら町の相場師3 〜反発の合図〜</title>
+<meta name="description" content="下がった相場に、反発の合図はいつ出る？判定カードでFTDを見つけて、積立をどうするか決めよう。シリーズ最終章。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ほしぞら町の相場師">
+<meta property="og:title" content="ほしぞら町の相場師3 〜反発の合図〜">
+<meta property="og:description" content="下がった相場に、反発の合図はいつ出る？判定カードでFTDを見つけて、積立をどうするか決めよう。シリーズ最終章。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ほしぞら町の相場師3 〜反発の合図〜">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: シリーズ最終章。やさしい物語、判定は正確に
+   IDEA: 夜明け前の町と観測所の記録ノート
+   PICTURE: 夜明けの町と望遠鏡、ゲーム画面とチャートそのもの
+   COLOUR: 夜明けの藍紫 + 星の黄 + 赤(上昇)/青(下落)
+   TYPE: M PLUS Rounded 1c */
+:root{color-scheme:light dark;--bg:light-dark(#f3f0fb,#14122a);--card:light-dark(#fff,#221f40);--ink:light-dark(#231f44,#f0eeff);--sub:light-dark(#686487,#b2acd6);--night:#2a2160;--star:#ffd54a;--up:#e5483b;--down:#2f6fe0;--line:light-dark(#e2ddf5,#363060);--acc:#ff7a59;--ok:#1f9d63}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:700;color:inherit}
+button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto}
+.hero h1{position:absolute;left:0;right:0;top:11%;text-align:center;margin:0;font-size:clamp(28px,7.5vw,44px);line-height:1.15;font-weight:800;text-shadow:0 3px 0 #0006}
+.hero h1 small{display:block;font-size:15px;color:var(--star);font-weight:700;margin-bottom:6px}
+.hero h1 em{display:block;font-style:normal;font-size:.6em;color:var(--star)}
+.pri{background:var(--acc);color:#fff;width:100%;font-size:18px;min-height:54px;box-shadow:0 4px 0 #c4502f}
+.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #c4502f}
+.ghost{background:transparent;border:2px solid var(--line)}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 2px 0 var(--line)}
+h2{font-size:21px;margin:0 0 8px;line-height:1.3}
+p{margin:.4em 0}
+.muted{color:var(--sub);font-size:14px}
+.small{font-size:12px}
+.top{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;padding:10px 16px}
+.top .row{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chip{background:var(--star);color:var(--night);border-radius:99px;padding:2px 12px;font-weight:800;white-space:nowrap}
+.chip2{background:#ffffff22;border-radius:99px;padding:2px 12px;font-weight:700;white-space:nowrap}
+.top button{background:#ffffff22;min-height:36px;padding:4px 12px;font-size:14px}
+.fig{position:relative;height:230px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.today{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:var(--bg);border-radius:14px;padding:10px 12px}
+.st .k{font-size:12px;color:var(--sub);font-weight:700}
+.st .v{font-size:22px;font-weight:800;line-height:1.25;white-space:nowrap}
+.u{color:var(--up)}.d{color:var(--down)}
+.vb{display:grid;grid-template-columns:3.5em 1fr 4.5em;gap:6px;align-items:center;font-size:13px;margin:4px 0}
+.vb i{display:block;height:12px;border-radius:6px;background:var(--sub)}
+.vb i.now{background:var(--acc)}
+.vb b{text-align:right;white-space:nowrap}
+.qbox{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;border:3px solid var(--acc)}
+.qbox .q{font-weight:800;font-size:18px;margin:0 0 10px;text-wrap:balance}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{background:var(--bg);border:2px solid var(--line);font-size:16px}
+.opt.big{min-height:60px;font-size:18px}
+.fb{border-radius:20px;padding:16px;margin:12px 0;background:var(--card);border:3px solid var(--line)}
+.fb.ok{border-color:var(--ok)}.fb.ng{border-color:var(--up)}
+.fb .res{font-weight:800;font-size:20px}
+.fb.ok .res{color:var(--ok)}.fb.ng .res{color:var(--up)}
+.cardchk{display:grid;gap:6px;margin:10px 0}
+.cardchk div{display:grid;grid-template-columns:1fr auto;gap:8px;background:var(--bg);border-radius:12px;padding:8px 12px;font-size:15px}
+.cardchk b{white-space:nowrap}
+.yes{color:var(--ok)}.no{color:var(--up)}
+.ov{position:fixed;inset:0;background:#0a0820b3;z-index:20;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.tag{display:inline-block;background:var(--night);color:var(--star);border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px}
+.headline{font-size:21px;font-weight:800;line-height:1.35;margin:10px 0 6px;text-wrap:balance}
+.talk{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.talk .face{font-size:28px;width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--bg);border-radius:50%}
+.talk .bub{background:var(--bg);border-radius:4px 16px 16px 16px;padding:10px 12px;flex:1}
+.talk .who{font-size:12px;color:var(--sub);font-weight:700}
+.rule{background:var(--bg);border-radius:16px;padding:12px 14px;margin:10px 0}
+.rule ol{margin:6px 0;padding-left:1.3em}
+.amt{display:grid;gap:8px;margin:12px 0}
+.amt button{text-align:left;background:var(--bg);border:2px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
+.amt button b{font-size:22px;white-space:nowrap}
+.amt button span{font-size:13px;color:var(--sub);font-weight:500}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv b{white-space:nowrap;text-align:right}
+.rank{text-align:center;padding:26px 18px;border-radius:24px;color:#fff;background:var(--night)}
+.rank .big{font-size:80px;line-height:1}
+.rank .tn{font-size:clamp(26px,7vw,36px);font-weight:800;line-height:1.2;margin:8px 0 4px;text-wrap:balance}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.cmp th:first-child,.cmp td:first-child{text-align:left;white-space:normal}
+.cmp tr.me td{font-weight:800;color:var(--acc)}
+.legend{display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.ranks{display:grid;gap:8px}
+.ranks div{background:var(--bg);border-radius:12px;padding:8px 12px;font-size:14px}
+.ranks div.me{outline:3px solid var(--acc)}
+.hide{display:none}
+</style>
+</head>
+<body>
+
+<section id="sTitle">
+  <div class="hero">
+    <svg viewBox="0 0 400 300" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2160"/><stop offset=".7" stop-color="#5a3d8f"/><stop offset="1" stop-color="#ff9a6b"/></linearGradient></defs>
+      <rect width="400" height="300" fill="url(#sky)"/>
+      <g fill="#ffd54a"><circle cx="40" cy="36" r="2"/><circle cx="110" cy="70" r="1.5"/><circle cx="180" cy="24" r="2"/><circle cx="260" cy="58" r="1.5"/><circle cx="360" cy="34" r="2"/><circle cx="320" cy="96" r="1.2"/></g>
+      <circle cx="200" cy="262" r="46" fill="#ffd54a" opacity=".9"/>
+      <polyline points="20,150 60,160 95,178 125,200 150,212 170,206 190,214 215,196 245,186 280,160 320,140 380,110" fill="none" stroke="#ffd54a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="245" cy="186" r="7" fill="#ff7a59" stroke="#fff" stroke-width="2"/>
+      <path d="M0 240 Q100 220 200 238 T400 228 V300 H0Z" fill="#2f2770"/>
+      <g fill="#3b3290"><rect x="20" y="200" width="44" height="60" rx="4"/><rect x="70" y="186" width="36" height="74" rx="4"/><rect x="300" y="196" width="40" height="64" rx="4"/><rect x="346" y="206" width="40" height="54" rx="4"/></g>
+      <g fill="#ffd54a"><rect x="30" y="214" width="9" height="9" rx="2"/><rect x="46" y="232" width="9" height="9" rx="2"/><rect x="80" y="200" width="8" height="8" rx="2"/><rect x="310" y="210" width="9" height="9" rx="2"/><rect x="358" y="220" width="9" height="9" rx="2"/></g>
+      <rect x="0" y="266" width="400" height="34" fill="#1a1442"/>
+    </svg>
+    <h1><small>シリーズ最終章</small>ほしぞら町の相場師3<em>〜反発の合図〜</em></h1>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <h2>あなたは「ほしぞら平均」に毎月2.5万円を積み立てている町の人。</h2>
+      <p>この10年のあいだに、町の相場は3回大きく下がります。あなたの仕事は2つです。</p>
+      <p><b>① 毎日のチャートを見て、FTD（反発の合図）を見つける</b><br><b>② FTDのあと、積立を増やすかどうか決める</b></p>
+      <div class="rule"><b>判定カード</b>（第1回の講義と同じ）
+        <ol><li>高値から9％以上下がったら観察スタート</li><li>一番安い日のあと、最初に上がった日が1日目。もっと安くなったら数え直し</li><li>4日目以降・前の日より＋1.25％以上・取引が前の日より多い。3つそろえばFTD</li></ol>
+      </div>
+      <p class="muted">・全3ステージ（約20分）<br>・チャートの値は「高値＝100」に直した架空のデータです<br>・実際の相場の判定や、売買をすすめるものではありません</p>
+    </div>
+    <button class="pri" id="startBtn">はじめる</button>
+  </div>
+</section>
+
+<section id="sGame" class="hide">
+  <div class="top"><div class="row">
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" id="stLb">ステージ1</span><span class="chip2" id="scLb">正解 0</span></div>
+    <button id="cardBtn">判定カード</button>
+  </div></div>
+  <div class="wrap">
+    <div class="card" style="padding:10px 10px 6px">
+      <div class="fig"><svg id="chart" aria-label="ほしぞら平均の値動き"></svg></div>
+      <div class="legend" style="padding:0 6px 4px"><span><i style="background:var(--acc)"></i>ほしぞら平均（高値＝100）</span><span><i style="background:var(--down)"></i>91（−9％）の線</span></div>
+    </div>
+    <div class="card" id="todayCard"></div>
+    <div id="qArea"></div>
+  </div>
+</section>
+
+<section id="sResult" class="hide"><div class="wrap" id="res" style="padding-top:16px"></div></section>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const PP={hana:['👵','ハナさん（となりのおばあちゃん）'],taku:['🧑‍🎓','タクミくん（情報通の大学生）'],kom:['👩‍🍳','こむぎさん（パン屋の店主）'],obs:['🔭','ホシノ先生（町の観測所）']};
+const STAGES=[
+ {name:'関税さわぎ',start:[9,1],month:20,inc:[21,25],
+  c:[100,98.5,96.8,95.0,93.6,92.4,90.8,90.1,89.5,90.6,92.4,92.0,93.0,94.4,95.8],
+  v:[50,52,55,60,58,63,70,66,72,75,80,62,68,64,79],
+  ask:{9:{q:'今日は何日目？',o:['まだ数えない','1日目','2日目'],a:1,ex:'一番安い日（89.5）の次に、前の日より上がった日。ここが1日目です。'}},
+  h:'海の向こうで関税の言い合い。ほしぞら平均がじわじわ下がり始めた',
+  b:'外国どうしの貿易の揉めごとが続き、町の会社の株が少しずつ売られています。ほしぞら平均の高値を100として、毎日の終わり値を観察しましょう。',
+  s:[['taku','やばいっす、毎日下がってる…積立やめたほうがいいっすかね？'],['obs','まずは高値から9％下がるかを見ましょう。判定はいつも同じカードで行います。']],
+  after:{h:'FTDのあと、5か月で前の高値を回復',b:'ほしぞら平均はそのまま持ち直し、5か月後に前の高値を上回りました。今回はFTDが「戻り始め」の手がかりになりました。',inc:'増額した月：5か月',s:['hana','今回はうまくいったわね。でも、いつもこうとは限らないのよ。']}},
+ {name:'銀行の経営不安',start:[3,3],month:50,inc:[51,80],
+  c:[100,97.9,95.6,93.2,91.5,90.4,91.3,92.0,89.8,88.6,89.4,90.9,91.2,92.6],
+  v:[60,64,70,72,75,80,70,66,90,95,78,82,70,85],
+  ask:{8:{q:'今日は何日目？',o:['3日目','1日目','リセット（0に戻る）'],a:2,ex:'それまでの一番安い値（90.4）より安くなりました。日数は0に戻り、また最初から数え直します。'},10:{q:'今日は何日目？',o:['まだ数えない','1日目','4日目'],a:1,ex:'新しい一番安い日（88.6）の次に、前の日より上がった日。ここがまた1日目です。'}},
+  h:'大きな銀行が経営不安に。町じゅうに不安が広がる',
+  b:'海の向こうの大きな銀行が「お金が足りないかもしれない」と発表しました。ほしぞら平均は大きく揺れています。今回は途中で数え直しが起きるかもしれません。',
+  s:[['kom','銀行が危ないなんて、ほんとに大丈夫なのかしら…'],['obs','上がった日があっても、もっと安い日が来たら数え直し。落ち着いて数えましょう。']],
+  after:{h:'FTDのあと、さらに大きく下がった（ダマシ）',b:'FTDのあと少し戻りましたが、銀行の破綻が続き、ほしぞら平均は高値から約41％も下がりました。前の高値に戻ったのは、FTDから約2年半後です。',inc:'増額した月：30か月',s:['taku','合図が出たのに下がるなんて…FTDって意味ないんすか？'],s2:['obs','FTDは底の約束ではなく「手がかり」。判定と、いくら足すかの決定は別に考えることが大切です。']}},
+ {name:'隣の国の紛争',start:[3,16],month:105,inc:null,
+  c:[100,97.0,94.2,92.0,90.6,89.9,92.5,93.0,93.6,93.9,95.6],
+  v:[55,70,82,85,90,88,95,72,70,60,84],
+  ask:{9:{q:'今日は何日目？',o:['3日目','4日目','5日目'],a:1,ex:'一番安い日（89.9）の次の日が1日目。そこから市場が開いた日を数えると、今日は4日目です。'}},
+  h:'隣の国で紛争が発生。世界の市場が大きく揺れる',
+  b:'隣の国で紛争が始まり、ほしぞら平均は急に下がりました。ニュースは毎日このことでいっぱい。でも判定はニュースではなく、いつもの3つのチェックで行います。',
+  s:[['hana','戦争のニュースは本当に心が痛むわね。'],['obs','ニュースと株価は分けて見ましょう。判定はカードどおりに。']],
+  after:{h:'FTDから1週間で、前の高値を回復',b:'2週間の停戦が合意され、ほしぞら平均はFTDから1週間で前の高値を上回りました。FTDと高値回復が同じ月だったので、ルールでは増額する月はありません。',inc:'増額した月：なし（同じ月に高値を回復）',s:['kom','あっという間に戻ったわね。こんなこともあるのね。']}}
+];
+const KP=[[0,1000],[12,1180],[18,1300],[20,1165],[22,1230],[25,1310],[40,1560],[48,1700],[50,1540],[52,1580],[58,1150],[63,1000],[72,1350],[80,1710],[96,2200],[104,2350],[105,2360],[110,2450],[120,2650]];
+const MP=[];for(let m=0;m<=120;m++){const i=KP.findIndex(k=>k[0]>=m);if(KP[i][0]===m){MP.push(KP[i][1]);continue}const [m0,v0]=KP[i-1],[m1,v1]=KP[i];MP.push(v0+(v1-v0)*(m-m0)/(m1-m0))}
+const RK=[{min:96,ic:'🌟',n:'ほしぞら町のFTDマスター',d:'判定カードを完璧に使いこなしています。次は「判定のあと、いくら足すか」を自分の投資方針書に書いてみましょう。'},{min:86,ic:'🧭',n:'反発の目利き',d:'ほとんどの日を正しく判定できました。まちがえやすいポイントを確認すれば、マスターはすぐそこです。'},{min:72,ic:'📋',n:'判定カードの使い手',d:'ルールの流れはつかめています。日数の数え方と、3つのチェックを1つずつ確かめるクセをつけましょう。'},{min:0,ic:'🔭',n:'FTD見習い',d:'まずは「4日目以降・+1.25%以上・取引が多い」の3つを、毎回順番に確かめるところから始めましょう。'}];
+const REASON={obs:'観察スタート（高値から9％以上の下落）',count:'日数の数え方（1日目・リセット）',early:'1〜3日目の大きな上昇（まだ数えない）',pct:'+1.25％に届かない上昇',vol:'取引が前の日より少ない日',miss:'本物のFTDの見逃し',down:'下がった日・数えない日'};
+const $=id=>document.getElementById(id);
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const man=n=>(Math.round(n/1e3)/10).toLocaleString('ja-JP')+'万円';
+const fx=(n,k=2)=>(n>=0?'+':'−')+Math.abs(n).toFixed(k)+'%';
+
+// 各ステージの日ごとの判定を前もって計算
+STAGES.forEach(st=>{
+ const D=[];let obs=false,low=null,cnt=0,found=false;
+ const dt=new Date(2030,st.start[0]-1,st.start[1]);
+ st.c.forEach((c,i)=>{
+  while(dt.getDay()===0||dt.getDay()===6)dt.setDate(dt.getDate()+1);
+  const label=`${dt.getMonth()+1}月${dt.getDate()}日（${'日月火水木金土'[dt.getDay()]}）`;dt.setDate(dt.getDate()+1);
+  const p=i?st.c[i-1]:c,pct=i?(c/p-1)*100:0,volUp=i?st.v[i]>st.v[i-1]:false;
+  const d={i,c,label,pct,volUp,vol:st.v[i],pv:i?st.v[i-1]:0};
+  if(i===0){d.type='start'}
+  else if(!obs){d.type='obs';d.truth=c<=91;if(c<=91){obs=true;low=c;cnt=0;d.cnt=0}}
+  else{
+   d.type='ftd';d.reset=false;
+   if(c<low){d.reset=cnt>0;low=c;cnt=0}
+   else if(cnt===0&&c>p)cnt=1;
+   else if(cnt>0)cnt++;
+   d.cnt=cnt;d.low=low;
+   d.c1=cnt>=4;d.c2=pct>=1.25;d.c3=volUp;
+   d.truth=!found&&d.c1&&d.c2&&d.c3;if(d.truth)found=true;
+  }
+  D.push(d);
+ });
+ st.D=D;st.ftdIdx=D.findIndex(d=>d.type==='ftd'&&d.truth);
+});
+
+let S,ro;
+function reset(){S={st:0,i:1,ans:[],score:0,total:0,choice:[],phase:'q',sub:null}}
+function show(id){['sTitle','sGame','sResult'].forEach(x=>$(x).classList.toggle('hide',x!==id));scrollTo(0,0)}
+function openSheet(html,lock){$('sheet').innerHTML=html;$('ov').classList.add('on');$('ov').dataset.lock=lock?1:'';$('sheet').scrollTop=0}
+function closeSheet(){$('ov').classList.remove('on')}
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov'&&!$('ov').dataset.lock)closeSheet()});
+const talk=([w,l])=>`<div class="talk"><div class="face">${PP[w][0]}</div><div class="bub"><div class="who">${PP[w][1]}</div>${l}</div></div>`;
+const ruleHtml=`<div class="rule"><b>判定カード</b><ol><li>高値（100）から9％以上下がったら観察スタート（91以下）</li><li>一番安い日のあと、前の日より上がった最初の日が1日目。そのあとは上がっても下がっても1日ずつ数える</li><li>それまでの一番安い値より安くなったら、0から数え直し</li><li>4日目以降・前の日より+1.25％以上・取引が前の日より多い。3つそろえばFTD</li><li>1回の下落で数えるのは、最初のFTDだけ</li></ol></div>`;
+$('cardBtn').onclick=()=>{openSheet(`<span class="tag">判定カード</span>${ruleHtml}<p class="muted">FTDは「戻り始めたかもしれない」という手がかり。底の約束でも、買いの合図でもありません。</p><button class="ghost" style="width:100%" id="cl">とじる</button>`);$('cl').onclick=closeSheet};
+
+function drawChart(){
+ const svg=$('chart');if(!svg)return;const st=STAGES[S.st],D=st.D.slice(0,S.i+1);
+ const W=svg.clientWidth||340,H=svg.clientHeight||230,L=34,R=10,T=10,VB=42,B=20,ph=H-T-VB-B;
+ const n=st.c.length,mn=86,mx=101;
+ const x=i=>L+i*(W-L-R)/(n-1),y=v=>T+(1-(v-mn)/(mx-mn))*ph;
+ let g='';
+ [100,95,91,87].forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===91?'var(--down)':'var(--line)'}" ${v===91?'stroke-dasharray="5 4" stroke-width="2"':''}/><text x="${L-5}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="${v===91?'var(--down)':'var(--sub)'}">${v}</text>`});
+ const vmax=Math.max(...st.v),vy=H-B,vh=VB-6;
+ D.forEach((d,i)=>{const h=d.vol/vmax*vh,bw=Math.max(4,(W-L-R)/n*.55);g+=`<rect x="${x(i)-bw/2}" y="${vy-h}" width="${bw}" height="${h}" rx="2" fill="${i===S.i?'var(--acc)':'var(--sub)'}" opacity="${i===S.i?1:.45}"/>`});
+ g+=`<text x="${L-5}" y="${vy-2}" text-anchor="end" font-size="10" fill="var(--sub)">取引</text>`;
+ g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" points="${D.map((d,i)=>x(i)+','+y(d.c)).join(' ')}"/>`;
+ D.forEach((d,i)=>{const cur=i===S.i;g+=`<circle cx="${x(i)}" cy="${y(d.c)}" r="${cur?6:3}" fill="${cur?'var(--acc)':'var(--card)'}" stroke="var(--acc)" stroke-width="2"/>`});
+ const lowD=D.filter(d=>d.low!==undefined&&d.c===d.low).pop();
+ if(lowD)g+=`<text x="${x(lowD.i)}" y="${y(lowD.c)+18}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--down)">安値</text>`;
+ svg.innerHTML=g;
+}
+function todayHtml(d,reveal){
+ const st=STAGES[S.st],drop=100-d.c;
+ const vm=Math.max(d.vol,d.pv||1);
+ return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b>${d.label}</b><span class="muted">${st.name}</span></div>
+ <div class="today" style="margin-top:8px">
+  <div class="st"><div class="k">終わり値（高値＝100）</div><div class="v">${d.c.toFixed(1)}</div></div>
+  <div class="st"><div class="k">前の日より</div><div class="v ${d.pct>=0?'u':'d'}">${d.i?fx(d.pct):'—'}</div></div>
+  <div class="st"><div class="k">高値から</div><div class="v">${d.i?'−'+drop.toFixed(1)+'%':'高値'}</div></div>
+  <div class="st"><div class="k">日数</div><div class="v">${d.type!=='ftd'?'—':reveal?cntLabel(d):'？'}</div></div>
+ </div>
+ ${d.i?`<div style="margin-top:10px"><div class="k muted" style="font-weight:700;font-size:12px">取引の量（万口）</div>
+ <div class="vb"><span>前の日</span><i style="width:${d.pv/vm*100}%"></i><b>${d.pv}</b></div>
+ <div class="vb"><span>今日</span><i class="now" style="width:${d.vol/vm*100}%"></i><b>${d.vol} ${d.volUp?'<span class="u">多い</span>':'<span class="d">少ない</span>'}</b></div></div>`:''}`;
+}
+const cntLabel=d=>d.cnt===0?(d.reset?'リセット':'0日'):d.cnt+'日目';
+
+function render(){
+ const st=STAGES[S.st],d=st.D[S.i];
+ $('stLb').textContent=`ステージ${S.st+1}／3`;
+ $('scLb').textContent=`正解 ${S.score}／${S.total}`;
+ $('todayCard').innerHTML=todayHtml(d,S.phase==='fb');
+ drawChart();
+ const qa=$('qArea');
+ if(S.phase==='count'){
+  const a=st.ask[S.i];
+  qa.innerHTML=`<div class="qbox"><div class="q">${a.q}</div><div class="opts">${a.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div></div>`;
+  qa.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer('count',+b.dataset.k));
+ }else if(S.phase==='q'){
+  if(trivial(d)){
+   const msg=d.type==='obs'?`高値から${(100-d.c).toFixed(1)}％下。まだ9％には遠いので、観察はまだです。`:d.reset?'それまでの一番安い値より安くなりました。日数は<b>0に戻って数え直し</b>です。':d.cnt===0?'一番安い値を更新中。まだ日数は数えません。':`下がった日。でも日数は進んで<b>${d.cnt}日目</b>。下がった日はFTDになりません。`;
+   qa.innerHTML=(S.cfb||'')+`<div class="fb"><div class="res" style="color:var(--sub);font-size:17px">${d.pct<0?'📉 下がった日':'📋 様子見の日'}</div><p>${msg}</p><button class="pri" id="nx" style="margin-top:6px">次の日へ ▶</button></div>`;S.cfb='';S.phase='fb';
+   $('todayCard').innerHTML=todayHtml(d,true);$('nx').onclick=next;return;
+  }
+  if(d.type==='obs')qa.innerHTML=`<div class="qbox"><div class="q">高値から${(100-d.c).toFixed(1)}％下。観察スタート？</div><div class="opts two"><button class="opt big" data-k="0">まだ</button><button class="opt big" data-k="1">観察スタート</button></div></div>`;
+  else qa.innerHTML=`<div class="qbox"><div class="q">今日はFTD？</div><div class="opts two"><button class="opt big" data-k="0">FTDではない</button><button class="opt big" data-k="1">FTD！</button></div><p class="muted small" style="margin-top:8px">迷ったら右上の「判定カード」を見てOK</p></div>`;
+  qa.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(d.type,+b.dataset.k===1));
+ }else qa.innerHTML=S.fbHtml;
+ const nb=$('nx');if(nb)nb.onclick=next;
+}
+const trivial=d=>(d.type==='obs'&&d.c>94)||(d.type==='ftd'&&d.pct<=0);
+function reasonOf(d){if(d.type==='obs')return'obs';if(d.truth)return'miss';if(d.cnt===0||d.pct<0)return'down';if(!d.c1)return'early';if(!d.c2)return'pct';return'vol'}
+function answer(kind,val){
+ const st=STAGES[S.st],d=st.D[S.i];
+ S.total++;
+ if(kind==='count'){
+  const a=st.ask[S.i],ok=val===a.a;if(ok)S.score++;S.ans.push({ok,r:'count'});
+  S.cfb=`<div class="fb ${ok?'ok':'ng'}" style="padding:12px 16px"><div class="res" style="font-size:17px">${ok?'⭕ 正解':'❌ ざんねん'}：${a.o[a.a]}</div><p style="font-size:14px">${a.ex}</p></div>`;
+  S.phase='q';render();$('qArea').insertAdjacentHTML('afterbegin',S.cfb);return;
+ }
+ const ok=val===d.truth;if(ok)S.score++;S.ans.push({ok,r:reasonOf(d)});
+ let body;
+ if(kind==='obs'){
+  body=`<p>高値100から<b>${(100-d.c).toFixed(1)}％</b>下がりました。${d.truth?'9％以上なので、ここから<b>観察スタート</b>。一番安い日を見ながら、上がり始める日を待ちます。':'まだ9％（91）に届いていないので、観察はまだです。'}</p>${d.truth?'<p class="muted">91はまだ「探し始める合図」。買う合図ではありません。</p>':''}`;
+ }else{
+  const ck=(t,on,why)=>`<div><span>${t}</span><b class="${on?'yes':'no'}">${on?'はい':'いいえ'}（${why}）</b></div>`;
+  const ex=d.truth?'3つ全部「はい」。この下落の中で最初のFTDです！':d.cnt===0?(d.reset?'一番安い値を更新したので、日数は0に戻りました。数え直しです。':'まだ一番安い日を更新中。上がる日を待ちます。'):!d.c1?'まだ4日目より前。大きく上がっても数えません。':!d.c2?'上がり方が+1.25％に届きません。':'取引が前の日より少ないので、FTDではありません。';
+  body=`<div class="cardchk">${ck('① 4日目以降',d.c1,cntLabel(d))}${ck('② +1.25％以上',d.c2,d.i?fx(d.pct):'—')}${ck('③ 取引が多い',d.c3,d.volUp?'多い':'少ない')}</div><p>${ex}</p>`;
+ }
+ const last=S.i===st.c.length-1||d.truth;
+ S.fbHtml=(S.cfb||'')+`<div class="fb ${ok?'ok':'ng'}"><div class="res">${ok?'⭕ 正解！':'❌ ざんねん'}</div><p class="muted" style="margin:2px 0 6px">答え：${d.type==='obs'?(d.truth?'観察スタート':'まだ'):(d.truth?'FTD':'FTDではない')}</p>${body}
+ <button class="pri" id="nx" style="margin-top:10px">${d.truth&&d.type==='ftd'?'🎉 FTD発見！次へ':last?'次へ':'次の日へ ▶'}</button></div>`;
+ S.cfb='';S.phase='fb';render();
+}
+function next(){
+ const st=STAGES[S.st],d=st.D[S.i];
+ if(d.type==='ftd'&&d.truth)return decide();
+ S.i++;S.phase=st.ask[S.i]?'count':'q';render();scrollTo(0,0);
+}
+function stageIntro(){
+ const st=STAGES[S.st];
+ openSheet(`<span class="tag">ステージ${S.st+1}　${st.name}</span><div class="headline">${st.h}</div><p>${st.b}</p>${st.s.map(talk).join('')}
+ <div class="rule small">高値（100）の日からスタートします。まずは毎日「観察スタート？」を判断しましょう。</div>
+ <button class="pri" id="cl">観察をはじめる</button>`,true);
+ $('cl').onclick=()=>{closeSheet();S.i=1;S.phase=st.ask[1]?'count':'q';render()};
+}
+function decide(){
+ const st=STAGES[S.st];
+ openSheet(`<span class="tag">FTD発見！</span><div class="headline">翌月からの積立額を決めよう</div>
+ <p>ふだんの積立は毎月2.5万円。ルールBでは、FTDの翌月から<b>前の高値に戻った月まで</b>積立を増やします。</p>
+ <p class="muted">FTDのあとどうなるかは、まだわかりません。生活に無理のない範囲で選びましょう。</p>
+ <div class="amt">
+  <button data-a="2.5"><b>2.5万円</b><span>そのまま。いつもどおり続ける</span></button>
+  <button data-a="3.5"><b>3.5万円</b><span>ルールどおり、少し足す</span></button>
+  <button data-a="6"><b>6万円</b><span>チャンスと見て、大きく増やす</span></button>
+ </div>`,true);
+ document.querySelectorAll('.amt button').forEach(b=>b.onclick=()=>{S.choice[S.st]=+b.dataset.a;after()});
+}
+function after(){
+ const st=STAGES[S.st],a=st.after,ch=S.choice[S.st];
+ let extra='';
+ if(st.inc){const n=st.inc[1]-st.inc[0]+1;extra=`<div class="kv"><span>あなたの増額</span><b>${ch===2.5?'なし（2.5万円のまま）':`月${ch}万円 × ${n}か月`}</b></div><div class="kv"><span>ふだんより多く入れたお金</span><b>${man((ch-2.5)*1e4*n)}</b></div>`;
+  if(S.st===1){const w=plan(S.choice.concat([2.5,2.5,2.5]).slice(0,3));extra+=`<div class="kv"><span>いちばん下がったときの損益</span><b class="${w.worst<0?'d':'u'}">${w.worst<0?'−':'+'}${man(Math.abs(w.worst))}</b></div><p class="muted">ずっと積み立ててきたお金全体で見た、いちばん苦しかったときの含み損益です。</p>`}}
+ else extra=`<div class="kv"><span>あなたの増額</span><b>なし（同じ月に高値を回復）</b></div>`;
+ openSheet(`<span class="tag">その後のほしぞら平均</span><div class="headline">${a.h}</div><p>${a.b}</p>${extra}
+ ${talk(a.s)}${a.s2?talk(a.s2):''}
+ <button class="pri" id="cl">${S.st<2?'次のステージへ':'10年後の結果へ'}</button>`,true);
+ $('cl').onclick=()=>{closeSheet();if(S.st<2){S.st++;S.i=0;S.phase='q';render();stageIntro()}else result()};
+}
+function plan(ch){
+ let units=0,inv=0,worst=0;const val=[];
+ for(let m=0;m<120;m++){let a=2.5;STAGES.forEach((st,k)=>{if(st.inc&&m>=st.inc[0]&&m<=st.inc[1])a=ch[k]});
+  units+=a*1e4/MP[m];inv+=a*1e4;const v=units*MP[m];val.push(v);worst=Math.min(worst,v-inv)}
+ val.push(units*MP[120]);
+ return {val,inv,fin:units*MP[120],worst};
+}
+function drawRes(svg,A,B,Y){
+ const W=svg.clientWidth||320,H=svg.clientHeight||220,L=48,R=10,T=12,Bm=24,mx=Math.max(...Y.val,...B.val)*1.05;
+ const x=m=>L+m*(W-L-R)/120,y=v=>T+(1-v/mx)*(H-T-Bm);
+ const line=(d,c,w,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" ${dash?'stroke-dasharray="6 5"':''} points="${d.map((v,m)=>x(m).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`;
+ let g='';for(let k=0;k<=3;k++){const v=mx*k/3;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--sub)">${Math.round(v/1e4)}万</text>`}
+ for(let yr=0;yr<=10;yr+=W<420?5:2)g+=`<text x="${x(yr*12)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--sub)">${yr}年</text>`;
+ STAGES.forEach((st,k)=>{g+=`<line x1="${x(st.month)}" x2="${x(st.month)}" y1="${T}" y2="${H-Bm}" stroke="var(--star)" stroke-width="2"/><text x="${x(st.month)+3}" y="${T+10}" font-size="10" font-weight="700" fill="var(--sub)">FTD${k+1}</text>`});
+ svg.innerHTML=g+line(A.val,'var(--sub)',2,1)+line(B.val,'var(--down)',2,1)+line(Y.val,'var(--acc)',3.5);
+}
+function result(){
+ const pct=S.total?S.score/S.total*100:0,missFTD=S.ans.some(a=>!a.ok&&a.r==='miss'),R=RK.find(r=>pct>=r.min&&!(missFTD&&r.min>=86));
+ const A=plan([2.5,2.5,2.5]),B=plan([3.5,3.5,3.5]),Y=plan(S.choice);
+ const miss={};S.ans.forEach(a=>{if(!a.ok)miss[a.r]=(miss[a.r]||0)+1});
+ const ml=Object.entries(miss).sort((a,b)=>b[1]-a[1]);
+ const row=(n,p,me)=>`<tr class="${me?'me':''}"><td>${n}</td><td>${man(p.inv)}</td><td>${man(p.fin)}</td><td class="${p.worst<0?'d':''}">${p.worst<0?'−':'+'}${man(Math.abs(p.worst))}</td></tr>`;
+ $('res').innerHTML=`
+ <p class="muted" style="text-align:center">10年後。観測所のホシノ先生が、あなたの記録ノートを開きました…</p>
+ <div class="rank"><div style="font-weight:700">判定の正解</div>
+  <div style="font-size:40px;font-weight:800;line-height:1.2">${S.score}<span style="font-size:20px"> / ${S.total}問（${Math.round(pct)}％）</span></div>
+  <div class="big" style="margin-top:12px">${R.ic}</div><div style="font-weight:700;margin-top:6px">あなたの称号は</div><div class="tn">${R.n}</div></div>
+ <div class="card"><p>${R.d}</p></div>
+ <div class="card"><h2>まちがえやすいポイント</h2>${ml.length?ml.map(([k,n])=>`<div class="kv"><span>${REASON[k]}</span><b>${n}問</b></div>`).join(''):'<p>まちがいゼロ！どのパターンも正しく判定できました。</p>'}</div>
+ <div class="card"><h2>10年間の積立の結果</h2>
+  <div class="fig" style="height:220px"><svg id="rc"></svg></div>
+  <div class="legend"><span><i style="background:var(--acc)"></i>あなた</span><span><i style="background:var(--down)"></i>B ルールどおり3.5万円</span><span><i style="background:var(--sub)"></i>A ずっと2.5万円</span></div>
+  <table class="cmp" style="margin-top:10px"><thead><tr><th></th><th>入れたお金</th><th>最後の資産</th><th>いちばん苦しいとき</th></tr></thead><tbody>
+  ${row('あなた',Y,true)}${row('B ルールどおり',B)}${row('A ずっと2.5万円',A)}</tbody></table>
+  <p class="muted" style="margin-top:8px">あなたの選択：${S.choice.map((c,k)=>`ステージ${k+1} ${c}万円`).join('／')}</p>
+  <p class="muted">「いちばん苦しいとき」は、入れたお金にくらべて資産がいちばん減っていた時点の損益です。増やすほど最後の資産は増えやすい一方、ダマシのときの負担も大きくなります。</p></div>
+ <div class="card"><h2>シリーズのまとめ</h2>
+  <div class="kv"><span>1</span><span style="flex:1">FTDは反発の初期の手がかり。ダマシもある</span></div>
+  <div class="kv"><span>2</span><span style="flex:1">FTDの判定と、「いくら足すか」の決定は別</span></div>
+  <div class="kv"><span>3</span><span style="flex:1">足すなら、生活と投資方針書の範囲で、翌月以降に分けて</span></div>
+  <p style="margin-top:10px"><b>最後に：自分のルールを、自分の言葉で説明してみよう。</b></p>
+  <p class="muted small">このゲームの値動きはすべて架空のデータです。実際の成績や将来の成果を示すものではなく、特定の売買をすすめるものではありません。</p></div>
+ <div class="card"><h2>称号の一覧</h2><div class="ranks">${RK.map(r=>`<div class="${r===R?'me':''}">${r.ic} <b>${r.n}</b>（正解率${r.min}％以上${r.min>=86?'・FTDを見逃さない':''}）</div>`).join('')}</div></div>
+ <button class="ghost" style="width:100%;margin-bottom:10px" id="cp">結果をコピー</button>
+ <button class="pri" id="again">もう一度あそぶ</button>`;
+ show('sResult');
+ const svg=$('rc'),dr=()=>drawRes(svg,A,B,Y);dr();if(ro)ro.disconnect();ro=new ResizeObserver(dr);ro.observe(svg);
+ $('again').onclick=()=>{show('sTitle')};
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(`ほしぞら町の相場師3〜反発の合図〜：判定${S.score}/${S.total}問正解で称号は${R.ic}「${R.n}」！`);$('cp').textContent='コピーしました'}catch(e){$('cp').textContent='コピーできませんでした'}};
+}
+$('startBtn').onclick=()=>{reset();show('sGame');S.i=0;render();stageIntro();
+ if(ro)ro.disconnect();ro=new ResizeObserver(drawChart);ro.observe($('chart'))};
+}
+</script>
+</body>
+</html>

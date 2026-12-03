@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ほしぞら町の相場師2 〜金利の嵐〜</title>
+<meta name="description" content="ゼロ金利、急な利上げ、そして利下げ。総裁の発表を予想しながら10年間を乗りこえよう！金利と債券がわかる投資ゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ほしぞら町の相場師">
+<meta property="og:title" content="ほしぞら町の相場師2 〜金利の嵐〜">
+<meta property="og:description" content="ゼロ金利、急な利上げ、そして利下げ。総裁の発表を予想しながら10年間を乗りこえよう！金利と債券がわかる投資ゲーム。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ほしぞら町の相場師2 〜金利の嵐〜">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: シリーズ2作目。やさしい物語、数字はきちんと
+   IDEA: 中央銀行の発表ボードと町の掲示板
+   PICTURE: 夜の町と中央銀行の建物、ゲーム画面そのもの
+   COLOUR: 深い藍 + 星の黄 + 赤(上昇)/青(下落)
+   TYPE: M PLUS Rounded 1c */
+:root{color-scheme:light dark;--bg:light-dark(#eef3ff,#10162c);--card:light-dark(#fff,#1d2645);--ink:light-dark(#1f2747,#eef2ff);--sub:light-dark(#62708f,#a9b4d6);--night:#162451;--star:#ffd54a;--up:#e5483b;--down:#2f6fe0;--line:light-dark(#dde4f6,#2e3a63);--acc:#ff7a59;--ok:#1f9d63}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:700;color:inherit}
+button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto}
+.hero h1{position:absolute;left:0;right:0;top:12%;text-align:center;margin:0;font-size:clamp(28px,7.5vw,44px);line-height:1.15;font-weight:800;text-shadow:0 3px 0 #0006}
+.hero h1 small{display:block;font-size:15px;color:var(--star);font-weight:700;margin-bottom:6px}
+.hero h1 em{display:block;font-style:normal;font-size:.6em;color:var(--star)}
+.pri{background:var(--acc);color:#fff;width:100%;font-size:18px;min-height:54px;box-shadow:0 4px 0 #c4502f}
+.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #c4502f}
+.ghost{background:transparent;border:2px solid var(--line)}
+.card{background:var(--card);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 2px 0 var(--line)}
+h2{font-size:22px;margin:0 0 8px;line-height:1.3}
+p{margin:.4em 0}
+.muted{color:var(--sub);font-size:14px}
+.top{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;padding:10px 16px}
+.top .row{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.yr{background:var(--star);color:var(--night);border-radius:99px;padding:2px 12px;font-weight:800;white-space:nowrap}
+.rt{background:#ffffff22;border-radius:99px;padding:2px 12px;font-weight:700;white-space:nowrap}
+.tot{font-size:22px;font-weight:800;white-space:nowrap}
+.tot small{font-size:12px;opacity:.8;margin-right:4px}
+.bar{height:6px;background:#ffffff26;border-radius:6px;margin:8px auto 0;max-width:560px}
+.bar i{display:block;height:100%;background:var(--star);border-radius:6px;transition:width .4s}
+.stock{display:grid;grid-template-columns:48px 1fr auto;gap:4px 12px;align-items:center}
+.ic{font-size:30px;width:48px;height:48px;display:grid;place-items:center;background:var(--bg);border-radius:14px}
+.nm{font-weight:800;line-height:1.3}
+.pr{text-align:right;font-weight:800;font-size:18px;white-space:nowrap}
+.ch{font-size:13px;font-weight:700;white-space:nowrap}
+.u{color:var(--up)}.d{color:var(--down)}
+.hold{grid-column:1/-1;font-size:13px;color:var(--sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:8px;margin-top:6px}
+.btns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.b-info{background:var(--bg)}
+.b-buy{background:var(--up);color:#fff}
+.b-sell{background:var(--down);color:#fff}
+.bond-tag{display:inline-block;background:#fff3c4;color:#6b5200;border-radius:8px;padding:0 8px;font-size:12px;font-weight:700}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:6}
+.foot div{max-width:560px;margin:0 auto}
+.ov{position:fixed;inset:0;background:#070b1ab3;z-index:20;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}.bar i{transition:none}}
+.tag{display:inline-block;background:var(--night);color:var(--star);border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px}
+.board{background:var(--night);color:#fff;border-radius:18px;padding:16px;margin:10px 0;text-align:center}
+.board .who{font-size:13px;opacity:.85}
+.board .say{font-weight:700;margin:6px 0 10px;text-wrap:balance}
+.board .rate{font-size:clamp(30px,9vw,42px);font-weight:800;line-height:1.1;white-space:nowrap}
+.board .rate s{opacity:.55;font-size:.6em;text-decoration:none}
+.board .rate b{color:var(--star)}
+.check{border-radius:16px;padding:14px;margin:10px 0;border:2px solid var(--line)}
+.check.ok{border-color:var(--ok)}.check.ng{border-color:var(--up)}
+.check .res{font-weight:800;font-size:18px}
+.check.ok .res{color:var(--ok)}.check.ng .res{color:var(--up)}
+.lesson{display:inline-block;background:var(--bg);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700;margin-top:6px}
+.headline{font-size:21px;font-weight:800;line-height:1.35;margin:10px 0 6px;text-wrap:balance}
+.talk{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.talk .face{font-size:28px;width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--bg);border-radius:50%}
+.talk .bub{background:var(--bg);border-radius:4px 16px 16px 16px;padding:10px 12px;flex:1}
+.talk .who{font-size:12px;color:var(--sub);font-weight:700}
+.note{background:#fff6cf;color:#5b4700;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;margin:8px 0}
+.quiz{background:var(--bg);border-radius:18px;padding:16px;margin:14px 0}
+.quiz .q{font-weight:800;font-size:17px;margin:6px 0 10px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);margin:8px 0}
+.opt.sel{border-color:var(--acc);background:light-dark(#fff1ec,#3a2a2a)}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.qty{font-size:34px;font-weight:800;text-align:center;line-height:1.2}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv b{white-space:nowrap;text-align:right}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.quick button{background:var(--bg);padding:8px 4px;font-size:14px}
+.fig{position:relative;height:200px;margin:8px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.rank{text-align:center;padding:26px 18px;border-radius:24px;color:#fff;background:var(--night)}
+.rank .big{font-size:80px;line-height:1}
+.rank .tn{font-size:clamp(26px,7vw,36px);font-weight:800;line-height:1.2;margin:10px 0 4px;text-wrap:balance}
+.score{display:flex;justify-content:center;gap:4px;margin:12px 0 4px;flex-wrap:wrap}
+.score i{width:20px;height:20px;border-radius:50%;background:#ffffff33}
+.score i.on{background:var(--star)}
+.rv{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rv .mk{font-weight:800;font-size:18px;text-align:center}
+.ranks{display:grid;gap:8px}
+.ranks div{background:var(--bg);border-radius:12px;padding:8px 12px;font-size:14px}
+.ranks div.me{outline:3px solid var(--acc)}
+.legend{display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.hide{display:none}
+</style>
+</head>
+<body>
+
+<section id="sTitle">
+  <div class="hero">
+    <svg viewBox="0 0 400 300" aria-hidden="true">
+      <rect width="400" height="300" fill="#162451"/>
+      <g fill="#ffd54a"><circle cx="40" cy="40" r="2"/><circle cx="96" cy="96" r="1.5"/><circle cx="170" cy="26" r="2"/><circle cx="250" cy="66" r="1.5"/><circle cx="372" cy="120" r="2"/><circle cx="22" cy="150" r="1.5"/><circle cx="330" cy="30" r="1.5"/></g>
+      <path d="M0 232 Q100 205 200 226 T400 214 V300 H0Z" fill="#23367a"/>
+      <g fill="#2c4294"><rect x="18" y="182" width="48" height="68" rx="4"/><rect x="72" y="166" width="36" height="84" rx="4"/><rect x="296" y="176" width="42" height="74" rx="4"/><rect x="344" y="188" width="44" height="62" rx="4"/></g>
+      <path d="M122 176 L200 140 L278 176Z" fill="#ffd54a"/>
+      <rect x="128" y="176" width="144" height="10" fill="#f1c232"/>
+      <g fill="#e9eefc"><rect x="138" y="190" width="12" height="52" rx="2"/><rect x="166" y="190" width="12" height="52" rx="2"/><rect x="222" y="190" width="12" height="52" rx="2"/><rect x="250" y="190" width="12" height="52" rx="2"/></g>
+      <rect x="188" y="206" width="24" height="36" rx="3" fill="#162451"/>
+      <rect x="124" y="242" width="152" height="10" fill="#f1c232"/>
+      <circle cx="200" cy="162" r="7" fill="#162451"/><text x="200" y="166" text-anchor="middle" font-size="10" font-weight="800" fill="#ffd54a">%</text>
+      <g fill="#ffd54a"><rect x="28" y="196" width="10" height="10" rx="2"/><rect x="46" y="218" width="10" height="10" rx="2"/><rect x="82" y="182" width="8" height="8" rx="2"/><rect x="94" y="206" width="8" height="8" rx="2"/><rect x="306" y="190" width="10" height="10" rx="2"/><rect x="320" y="212" width="10" height="10" rx="2"/><rect x="358" y="202" width="10" height="10" rx="2"/></g>
+      <path d="M40 120 Q70 100 100 112" stroke="#ffffff55" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M300 104 Q330 86 362 98" stroke="#ffffff55" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="0" y="262" width="400" height="38" fill="#0f1a3d"/>
+    </svg>
+    <h1><small>10年間の投資ものがたり</small>ほしぞら町の相場師2<em>〜金利の嵐〜</em></h1>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <h2>ほしぞら町に「金利の嵐」がやってくる。</h2>
+      <p>ずっとゼロだった町の金利が、急に動き出します。毎年、ほしぞら中央銀行の総裁が金利を発表します。</p>
+      <p>あなたの仕事は2つです。</p>
+      <p><b>① 来年なにが起きるかを予想する</b><br><b>② 100万円で売り買いする</b></p>
+      <p>10年後、予想の当たった数と結果から、あなたの<b>称号</b>が決まります。</p>
+      <p class="muted">・1ターン＝1年、全10ターン（約20分）<br>・現金は預金として、毎年金利のぶん利息がつきます<br>・手数料と税金はなし<br>・オンライン講義A「相場の土台」と連動しています</p>
+    </div>
+    <button class="pri" id="startBtn">はじめる</button>
+  </div>
+</section>
+
+<section id="sGame" class="hide">
+  <div class="top"><div class="row">
+    <div class="chips"><span class="yr" id="yrLb">1年目</span><span class="rt" id="rtLb">金利 0%</span></div>
+    <span class="tot"><small>総資産</small><span id="totLb"></span></span>
+  </div><div class="bar"><i id="prog"></i></div></div>
+  <div class="wrap">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div><div class="muted">預金（現金）・金利 <span id="dRate"></span></div><div style="font-size:22px;font-weight:800" id="cashLb"></div></div>
+      <button class="ghost" id="reNews">今年のニュース</button>
+    </div>
+    <div id="list"></div>
+  </div>
+  <div class="foot"><div><button class="pri" id="nextBtn">1年すすめる ▶</button></div></div>
+</section>
+
+<section id="sResult" class="hide"><div class="wrap" id="res" style="padding-top:16px"></div></section>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const RATE=[0,0,0,0,1.5,3.5,4.0,4.0,3.5,1.5,1.0];
+const ST=[
+ {id:'bank',ic:'🏦',nm:'ほしぞら銀行',cat:'銀行株',u:'株',desc:'町いちばんの銀行。貸すときの金利と預金の金利の差（利ざや）で稼ぐ。金利が上がると儲けやすいが、景気が悪くなると貸したお金が返ってこないリスクがある。',
+  p:[1000,1000,1050,1150,1450,1420,1550,1550,1500,1150,1250]},
+ {id:'bond',ic:'📜',nm:'ほしぞら国債',cat:'債券',u:'口',desc:'国にお金を貸す証書。1口＝額面1万円。毎年決まった利息がもらえ、満期まで持てば額面どおり1万円が戻る。途中で売るときの価格は、金利が上がると下がり、金利が下がると上がる。',
+  p:[100,100,99,97,95,92,100,100,102,109,110]},
+ {id:'it',ic:'💻',nm:'ソラテック',cat:'IT・成長株',u:'株',desc:'これから大きく伸びると期待されるIT企業。将来の利益への期待で株価がついているため、金利が上がると評価が下がりやすく、金利が下がると上がりやすい。',
+  p:[2000,2150,2300,2100,1750,1200,1150,1550,1750,1350,1700]},
+ {id:'re',ic:'🏢',nm:'ほしぞら不動産',cat:'不動産',u:'株',desc:'町のビルやマンションを持つ会社。建物を買うために大きな借金をしているので、金利が上がると利息の支払いが増えて不利になりやすい。',
+  p:[1500,1580,1650,1550,1350,1050,1000,1080,1200,1000,1150]},
+ {id:'gold',ic:'🪙',nm:'ゴールド（金）',cat:'金',u:'g',desc:'利息も配当も生まない「金」そのもの。物価が上がるときや景気が不安なときに買われやすいが、金利が上がると「利息がつく預金や国債のほうがいい」と売られやすい。',
+  p:[5000,5200,5450,5300,5050,4700,4750,4900,5100,5900,6000]}
+];
+const unitP=(s,t)=>s.id==='bond'?s.p[t]*100:s.p[t];
+const bondInfo=t=>t<6?{s:'第1回債',c:0.5,m:'7年目のはじめ'}:{s:'第2回債',c:4.0,m:'ゲーム終了の5年後'};
+const PP={hana:['👵','ハナさん（となりのおばあちゃん）'],taku:['🧑‍🎓','タクミくん（情報通の大学生）'],kom:['👩‍🍳','こむぎさん（パン屋の店主）'],mayor:['🎩','町長'],gov:['🏛️','ミナミ総裁（ほしぞら中央銀行）']};
+const LN={'A-0':'原油が上がったとき、本当に見るべきは「その先」','A-1':'米国の利下げ','A-2':'債券と長期金利の基本','A-3':'日銀の30年','A-4':'米国の急速な利上げ'};
+const YEAR=[
+ {h:'ようこそ、ゼロ金利のほしぞら町へ',b:'町の政策金利は0％。銀行にお金を預けても、利息はほとんどつきません。お金を借りやすいので、ソラテックやほしぞら不動産には追い風の時代です。',s:[['hana','昔は預金に6％も利息がついた時代があったのよ。'],['taku','お金借りても利息ほぼゼロって、すごい時代っすね。']]},
+ {ann:'当面、ゼロ金利を続けます。',h:'原油が値上がり。パンも電車賃もじわじわ値上げ',b:'こむぎベーカリーが10年ぶりにパンを値上げ。町の物価は1年で2％ほど上がりました。',s:[['kom','小麦も電気代も上がって、値上げするしかなかったの…。'],['taku','給料はあんまり上がってないんすけどね。']]},
+ {ann:'物価の動きを注意深く見ています。',h:'物価上昇は4％に。「ゼロ金利解除か」とうわさ',b:'物価の上がり方が強まり、給料も上がり始めました。新聞には「来年にもゼロ金利解除か」の見出し。国債の価格が少しずつ下がり始めています。',s:[['hana','物価が上がると、預金100万円の価値は目減りしちゃうのよね。'],['taku','あれ、国債ってなんか下がり始めてません？']]},
+ {ann:'来年、大幅な利上げを検討します。',h:'物価上昇6％。総裁が大幅利上げを予告',b:'物価の上がり方が止まりません。総裁は記者会見で「来年は大きく金利を上げる」と予告しました。',s:[['taku','金利が上がると、何がどうなるんすか？'],['kom','うちはお店の借金があるから、ちょっと心配…。']]},
+ {ann:'政策金利を0％から1.5％に引き上げます。',h:'ついにゼロ金利解除！一気に1.5％へ',b:'銀行株が大きく上昇。一方、ソラテックとほしぞら不動産は下落しました。物価はまだ5％上がっていて、さらなる利上げが予想されています。',s:[['taku','銀行株、買っとけばよかった…。'],['hana','預金に利息がつくなんて、何年ぶりかしら。']]},
+ {ann:'政策金利を3.5％に引き上げます。',h:'急な利上げで、株も国債もそろって下落',b:'1年で2％もの利上げ。ソラテックは30％下落し、国債も額面100に対して92まで下がりました。いま出回っている国債（第1回債）は、来年が満期です。',s:[['taku','国債って安全なんじゃなかったんすか！？売っちゃおうかな…。'],['hana','あわてないの。国債には満期があるでしょう。']]},
+ {ann:'政策金利を4.0％に引き上げます。利上げはこれで最後かもしれません。',h:'国債が満期！金利4％の新しい国債が発行',b:'第1回債が満期をむかえ、持っていた人には額面どおり1口1万円が戻りました。新しく発行された第2回債は、毎年4％の利息がつきます。物価の上がり方は3％に落ち着いてきました。',s:[['hana','ほらね、ちゃんと戻ってきたでしょう。'],['kom','最近、値上げのニュースが減ってきたわね。']]},
+ {ann:'政策金利は4.0％のまま据え置きます。',h:'利上げストップ。ソラテックが先回りで反発',b:'利上げが止まり、ソラテックは大きく反発しました。景気はまだしっかりしていて、総裁は「行き過ぎを防ぐため、少し下げるかもしれない」と話しています。',s:[['taku','もう上がってるじゃないっすか、早すぎ！'],['kom','お客さんは減ってないし、景気は悪くないみたい。']]},
+ {ann:'政策金利を3.5％に引き下げます。',h:'予防的な利下げ。株も国債も上昇',b:'ソラテックも国債も上昇しました。ところが年の後半、町の大きな工場が倒産。仕事を失う人が増え始めています。',s:[['mayor','町の雇用を守るため、全力を尽くします。'],['taku','え、急に景気悪くなってません？']]},
+ {ann:'政策金利を1.5％に大幅に引き下げます。',h:'景気悪化で大幅利下げ。株は下落、国債は上昇',b:'利下げしたのに、ソラテックも銀行株も下落。金利4％の第2回債には人気が集まり、109まで上がりました。年の終わりには、仕事を失う人が減り始めています。これが最後の1年です。',s:[['hana','下がるときこそ、何を確かめるかが大事なのよ。'],['kom','お客さん、また少しずつ戻ってきたわ。']]}
+];
+const FINAL_ANN='政策金利を1.0％にします。町の景気は回復に向かっています。';
+const Q=[
+ {q:'預金100万円を金利0.001％で1年預けると、利息はいくら？',o:['約1万円','約1,000円','約10円'],a:2,ex:'100万円×0.001％＝10円。ゼロ金利のあいだ、預金はほとんど増えません。日本は30年近く、この状態が続きました。',L:['A-3']},
+ {q:'物価が上がり続けたら、中央銀行がこの先考えそうなのは？',o:['利下げ（金利を下げる）','利上げ（金利を上げる）','何もしないのがルール'],a:1,ex:'物価が上がりすぎると、中央銀行は金利を上げてお金を借りにくくし、景気の熱を冷まそうとします。ただし原油高だけですぐ利上げするとは限らず、賃金の動きも見て判断します。',L:['A-0','A-3']},
+ {q:'利上げが近いとうわさに。値下がりしやすいのは？',o:['銀行株','預金','すでに発行された国債'],a:2,ex:'あとから高い金利の国債が出るなら、いまの低い金利の国債は人気が落ちて価格が下がります。「金利が上がると債券価格は下がる」が、いちばん大事なポイントです。',L:['A-2']},
+ {q:'大幅な利上げがあったら、得をしやすいのは？',o:['銀行','借金の多い会社','成長中のIT企業'],a:0,ex:'銀行は、貸すときの金利と預金の金利の差（利ざや）で稼ぎます。金利が上がると利ざやが広がりやすく、銀行株は買われやすくなります。借金の多い会社や成長株は不利になりがちです。',L:['A-3','A-4']},
+ {q:'利上げがさらに続いたら、株と国債はどうなりやすい？',o:['株は上がり、国債は下がる','株も国債も下がる','株は下がり、国債は上がる'],a:1,ex:'ふだん株と債券は逆に動きやすく、両方持つと分散になります。でも急な利上げのときは、株も債券も同時に下がることがあります。2022年のアメリカがこの状態でした。',L:['A-4']},
+ {q:'額面100で買って、いまは92の国債。来年の満期日にはいくら戻る？',o:['額面の100','92のまま','もっと下がる'],a:0,ex:'国が破綻しない限り、国債は満期まで持てば額面どおりのお金が戻ります。途中の値下がりは「途中で売ったら」の値段。満期まで待てるかどうかが分かれ目です。',L:['A-2']},
+ {q:'物価の上がり方が落ち着いてきた。先回りして持ち直しやすいのは？',o:['銀行株','成長中のIT企業の株','金'],a:1,ex:'市場は「もうすぐ利上げが終わる」と先回りして動きます。金利に弱かった成長株は、物価上昇のピークが見えると持ち直しやすくなります。',L:['A-4']},
+ {q:'景気が強いまま、行き過ぎを防ぐための小さな利下げ。株はどうなりやすい？',o:['下がりやすい','まったく変わらない','上がりやすい'],a:2,ex:'景気が良いうちの「予防的な利下げ」は、企業の利益も落ちていないので、株の追い風になりやすいです（1990年代半ばのアメリカ）。',L:['A-1']},
+ {q:'景気が悪くなり、大きな利下げが予想される。上がりやすいのは？',o:['銀行株','国債','IT企業の株'],a:1,ex:'金利が大きく下がると、高い金利の国債は人気が出て価格が上がります。一方、景気が悪くなってからの利下げでは、株は下がることが多いです（2001年・2008年）。「利下げ＝株高」とは限りません。',L:['A-1','A-2']},
+ {q:'景気の悪化が止まり、金利も下がった。来年いちばん持ち直しやすいのは？',o:['金','預金の利息','IT企業の株'],a:2,ex:'景気の悪化が止まり、金利も低い状態は、成長株にとって良い組み合わせです。景気と金利、両方の向きを確かめるのがコツです。',L:['A-1']}
+];
+const RK=[
+ {min:9,ic:'🏛️',n:'ほしぞら中央銀行の総裁候補',d:'金利が動いたとき、どこで何が起きるかをほぼ完璧に読めています。次は実際のニュースで、確かめる順番を自分で組み立ててみましょう。'},
+ {min:7,ic:'🎓',n:'町の金利博士',d:'金利と資産の関係がしっかり身についています。まちがえた問題の講義を見直せば、総裁候補はすぐそこです。'},
+ {min:4,ic:'📰',n:'金利ウォッチャー',d:'基本の流れはつかめています。「同じ利下げでも理由がちがう」など、分かれ目のポイントを復習すると一段上がれます。'},
+ {min:0,ic:'🌱',n:'金利みならい',d:'金利の世界の入口に立ったところです。まずはA-2「債券と長期金利の基本」から復習すると、ぐっとわかりやすくなります。'}
+];
+const $=id=>document.getElementById(id);
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const pct=r=>(Math.round(r*10)/10)+'%';
+let S;
+function reset(){S={t:0,cash:1e6,h:{},hist:[1e6],ans:[],sells:[],buys:[],notes:[[]],matured:0};ST.forEach(s=>S.h[s.id]=0)}
+const total=(t=S.t)=>S.cash+ST.reduce((a,s)=>a+S.h[s.id]*unitP(s,t),0);
+function show(id){['sTitle','sGame','sResult'].forEach(x=>$(x).classList.toggle('hide',x!==id));scrollTo(0,0)}
+function openSheet(html){$('sheet').innerHTML=html;$('ov').classList.add('on');$('sheet').scrollTop=0}
+function closeSheet(){$('ov').classList.remove('on')}
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov'&&S.ans[S.t]!==undefined)closeSheet()});
+
+function render(){
+ const t=S.t;
+ $('yrLb').textContent=(t+1)+'年目';
+ $('rtLb').textContent='金利 '+pct(RATE[t]);
+ $('dRate').textContent=pct(RATE[t]);
+ $('totLb').textContent=yen(total());
+ $('cashLb').textContent=yen(S.cash);
+ $('prog').style.width=(t/10*100)+'%';
+ $('nextBtn').textContent=t===9?'10年後の結果へ ▶':'1年すすめる ▶';
+ $('list').innerHTML=ST.map(s=>{
+  const p=unitP(s,t),q=S.h[s.id];
+  let ch;
+  if(!t)ch='<span class="ch muted">スタート価格</span>';
+  else if(s.id==='bond'&&t===6)ch='<span class="ch muted">新しく発行</span>';
+  else{const pv=unitP(s,t-1),r=(p-pv)/pv*100;ch=`<span class="ch ${r>=0?'u':'d'}">${r>=0?'▲':'▼'}${Math.abs(r).toFixed(0)}％（前年比）</span>`}
+  const bi=s.id==='bond'?bondInfo(t):null;
+  const sub=bi?`<span class="bond-tag">${bi.s}・利率${bi.c}％</span> 額面100に対して<b>${s.p[t]}</b>`:`${s.cat}`;
+  return `<div class="card stock"><div class="ic">${s.ic}</div><div><div class="nm">${s.nm}</div><div class="muted">${sub}</div></div>
+  <div><div class="pr">${yen(p)}</div>${ch}</div>
+  <div class="hold"><span>保有 ${q.toLocaleString()}${s.u}${bi?'・満期 '+bi.m:''}</span><span>評価額 ${yen(q*p)}</span></div>
+  <div class="btns"><button class="b-info" data-a="info" data-id="${s.id}">くわしく</button><button class="b-buy" data-a="buy" data-id="${s.id}" ${S.cash<p?'disabled':''}>買う</button><button class="b-sell" data-a="sell" data-id="${s.id}" ${q?'':'disabled'}>売る</button></div></div>`}).join('');
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=ST.find(x=>x.id===b.dataset.id);
+ if(b.dataset.a==='info')info(s);else trade(s,b.dataset.a)});
+
+const talk=([w,l])=>`<div class="talk"><div class="face">${PP[w][0]}</div><div class="bub"><div class="who">${PP[w][1]}</div>${l}</div></div>`;
+function checkHtml(k,ann){
+ const q=Q[k],my=S.ans[k],ok=my===q.a,from=RATE[k],to=RATE[k+1];
+ return `<div class="board"><div class="who">${PP.gov[1]}</div><div class="say">「${ann}」</div>
+  <div class="rate"><s>${pct(from)}</s> → <b>${pct(to)}</b></div></div>
+  <div class="check ${ok?'ok':'ng'}"><div class="muted">去年の予想：${q.q}</div>
+  <div class="res">${ok?'⭕ 正解！':'❌ ざんねん'}</div>
+  <p style="font-size:14px">あなた：${q.o[my]}<br>答え：<b>${q.o[q.a]}</b></p>
+  <p>${q.ex}</p>${q.L.map(l=>`<span class="lesson">📘 ${l} ${LN[l]}</span>`).join(' ')}</div>`;
+}
+function newsSheet(){
+ const t=S.t,y=YEAR[t],q=Q[t],my=S.ans[t];
+ openSheet(`${t?`<span class="tag">${t}年目の答え合わせ</span>`+checkHtml(t-1,y.ann):''}
+ <span class="tag">${t+1}年目のニュース</span>
+ <div class="headline">${y.h}</div><p>${y.b}</p>
+ ${(S.notes[t]||[]).map(n=>`<div class="note">${n}</div>`).join('')}
+ ${y.s.map(talk).join('')}
+ <div class="quiz"><span class="tag">予想タイム</span><div class="q">${q.q}</div>
+ ${q.o.map((o,i)=>`<button class="opt ${my===i?'sel':''}" data-i="${i}" ${my!==undefined?'disabled':''}>${o}</button>`).join('')}
+ <p class="muted">${my===undefined?'答え合わせは来年。選ぶとマーケットに進めます。':'予想は決まりました。答え合わせは来年です。'}</p></div>
+ <button class="pri" id="cl" ${my===undefined?'disabled':''}>マーケットへ</button>`);
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.ans[t]!==undefined)return;S.ans[t]=+b.dataset.i;
+  document.querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.disabled=true});$('cl').disabled=false});
+ $('cl').onclick=closeSheet;
+}
+$('reNews').onclick=newsSheet;
+
+function spark(s){
+ const pts=s.p.slice(0,S.t+1),mx=Math.max(...s.p)*1.05,mn=Math.min(...s.p)*.85,W=300,H=110;
+ if(pts.length<2)return '<p class="muted">まだ値動きの記録はありません。</p>';
+ const x=i=>10+i*(W-20)/9,y=v=>H-10-(v-mn)/(mx-mn)*(H-20);
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:var(--bg);border-radius:12px"><polyline fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" points="${pts.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>${pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--acc)"/>`).join('')}</svg>`;
+}
+function info(s){
+ const t=S.t,bi=s.id==='bond'?bondInfo(t):null;
+ openSheet(`<div class="stock" style="grid-template-columns:48px 1fr"><div class="ic">${s.ic}</div><div><div class="nm" style="font-size:20px">${s.nm}</div><div class="muted">${s.cat}</div></div></div>
+ <p style="margin:12px 0">${s.desc}</p>
+ <div class="kv"><span>いまの価格</span><b>${yen(unitP(s,t))}／1${s.u}</b></div>
+ ${bi?`<div class="kv"><span>銘柄</span><b>${bi.s}</b></div><div class="kv"><span>利息</span><b>年${bi.c}％（1口${yen(bi.c*100)}）</b></div><div class="kv"><span>満期</span><b>${bi.m}（1口1万円で戻る）</b></div>`:''}
+ <div class="kv"><span>あなたの保有</span><b>${S.h[s.id].toLocaleString()}${s.u}</b></div>
+ <p class="muted" style="margin-top:12px">これまでの値動き</p>${spark(s)}
+ <button class="ghost" style="width:100%;margin-top:14px" id="cl">とじる</button>`);
+ $('cl').onclick=closeSheet;
+}
+function trade(s,mode){
+ const p=unitP(s,S.t),max=mode==='buy'?Math.floor(S.cash/p):S.h[s.id];
+ if(!max)return;
+ openSheet(`<div class="nm" style="font-size:20px">${s.ic} ${s.nm}を${mode==='buy'?'買う':'売る'}</div>
+ <p class="muted">1${s.u} ${yen(p)}／最大 ${max.toLocaleString()}${s.u}</p>
+ <div class="qty"><span id="q">0</span>${s.u}</div>
+ <input type="range" id="rg" min="0" max="${max}" value="0" aria-label="数量">
+ <div class="quick"><button data-f=".1">1割</button><button data-f=".25">1/4</button><button data-f=".5">半分</button><button data-f="1">ぜんぶ</button></div>
+ <div class="kv"><span>${mode==='buy'?'支払う金額':'受け取る金額'}</span><b id="amt">0円</b></div>
+ <div class="kv"><span>取引後の預金</span><b id="aft">${yen(S.cash)}</b></div>
+ <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:16px"><button class="ghost" id="cl">やめる</button><button class="pri" id="ok" style="background:${mode==='buy'?'var(--up)':'var(--down)'};box-shadow:none">${mode==='buy'?'買う':'売る'}</button></div>`);
+ const rg=$('rg'),upd=()=>{const q=+rg.value;$('q').textContent=q.toLocaleString();$('amt').textContent=yen(q*p);$('aft').textContent=yen(S.cash+(mode==='buy'?-1:1)*q*p)};
+ rg.oninput=upd;
+ document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{rg.value=Math.floor(max*+b.dataset.f);upd()});
+ $('cl').onclick=closeSheet;
+ $('ok').onclick=()=>{const q=+rg.value;if(!q)return closeSheet();
+  if(mode==='buy'){S.cash-=q*p;S.h[s.id]+=q;S.buys.push({t:S.t,id:s.id,q})}else{S.cash+=q*p;S.h[s.id]-=q;S.sells.push({t:S.t,id:s.id,q})}
+  closeSheet();render()};
+}
+$('nextBtn').onclick=()=>{
+ const t=S.t,nt=t+1,notes=[];
+ const it=Math.round(S.cash*RATE[t]/100);
+ if(it>0){S.cash+=it;notes.push(`🏦 預金の利息 ${yen(it)} がつきました（金利${pct(RATE[t])}）`)}
+ const bq=S.h.bond;
+ if(bq){const cp=Math.round(bq*bondInfo(t).c*100);S.cash+=cp;notes.push(`📜 国債の利息 ${yen(cp)} を受け取りました`)}
+ if(nt===6&&bq){S.cash+=bq*10000;S.matured=bq;S.h.bond=0;notes.push(`🎉 第1回債が満期！ ${bq}口 × 1万円 ＝ ${yen(bq*10000)} が戻ってきました`)}
+ S.notes[nt]=notes;S.t=nt;S.hist.push(total());
+ if(nt>=10)return finalCheck();
+ render();scrollTo(0,0);newsSheet();
+};
+$('startBtn').onclick=()=>{reset();show('sGame');render();newsSheet()};
+
+function finalCheck(){
+ openSheet(`<span class="tag">最後の答え合わせ</span>${checkHtml(9,FINAL_ANN)}
+ ${(S.notes[10]||[]).map(n=>`<div class="note">${n}</div>`).join('')}
+ <button class="pri" id="cl">10年後の結果を見る</button>`);
+ $('cl').onclick=()=>{closeSheet();result()};
+}
+function benches(){
+ let dep=1e6;const d=[dep];for(let t=0;t<10;t++){dep+=Math.round(dep*RATE[t]/100);d.push(dep)}
+ const sh={};let cash=1e6;ST.forEach(s=>{sh[s.id]=Math.floor(2e5/unitP(s,0));cash-=sh[s.id]*unitP(s,0)});
+ const e=[1e6];
+ for(let t=0;t<10;t++){cash+=Math.round(cash*RATE[t]/100);if(sh.bond){cash+=Math.round(sh.bond*bondInfo(t).c*100);if(t+1===6){cash+=sh.bond*10000;sh.bond=0}}
+  e.push(cash+ST.reduce((a,s)=>a+sh[s.id]*unitP(s,t+1),0))}
+ return {d,e};
+}
+function drawChart(svg,a,b,c){
+ const W=svg.clientWidth||320,H=svg.clientHeight||200,all=a.concat(b,c),mx=Math.max(...all)*1.06,mn=Math.min(...all)*.92,L=46,R=10,T=12,B=26;
+ const x=i=>L+i*(W-L-R)/10,y=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B);
+ const line=(d,col,dash)=>`<polyline fill="none" stroke="${col}" stroke-width="3" ${dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round" points="${d.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+ let g='';for(let k=0;k<=3;k++){const v=mn+(mx-mn)*k/3;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--sub)">${Math.round(v/1e4)}万</text>`}
+ for(let i=0;i<=10;i+=W<420?5:2)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--sub)">${i}年</text>`;
+ svg.innerHTML=g+line(c,'#2f9a5a',1)+line(b,'var(--sub)',1)+line(a,'var(--acc)')+`<circle cx="${x(10)}" cy="${y(a[10])}" r="5" fill="var(--acc)"/>`;
+}
+function result(){
+ const sc=Q.reduce((n,q,i)=>n+(S.ans[i]===q.a?1:0),0),R=RK.find(r=>sc>=r.min);
+ const fin=S.hist[10],gain=(fin-1e6)/1e6*100,B=benches();
+ const miss={};Q.forEach((q,i)=>{if(S.ans[i]!==q.a)q.L.forEach(l=>miss[l]=(miss[l]||0)+1)});
+ const missL=Object.entries(miss).sort((a,b)=>b[1]-a[1]);
+ const boughtA=S.buys.some(x=>x.id==='bond'&&x.t<6),soldA=S.sells.some(x=>x.id==='bond'&&x.t>=3&&x.t<6);
+ const bondTxt=!boughtA?'第1回債は買わなかった':soldA?'値下がり中に途中で売った':S.matured?'満期まで持って、額面どおり受け取った':'満期の前に売り切った';
+ const bankHike=S.buys.some(x=>x.id==='bank'&&x.t<=4)?'利上げの前後で銀行株を買った':'利上げの時期に銀行株は買わなかった';
+ const cutTxt=S.sells.some(x=>x.id==='it'&&x.t===8)?'景気悪化の前にIT株を売った':S.buys.some(x=>x.id==='it'&&x.t===8)?'利下げを見てIT株を買った':'IT株は動かさなかった';
+ const nTr=S.buys.length+S.sells.length;
+ $('res').innerHTML=`
+ <p class="muted" style="text-align:center">10年後。ミナミ総裁が、町の広場であなたに声をかけてきました…</p>
+ <div class="rank">
+  <div style="font-weight:700">予想が当たったのは</div>
+  <div style="font-size:40px;font-weight:800;line-height:1.2">${sc}<span style="font-size:20px"> / 10問</span></div>
+  <div class="score">${Q.map((q,i)=>`<i class="${S.ans[i]===q.a?'on':''}"></i>`).join('')}</div>
+  <div class="big" style="margin-top:14px">${R.ic}</div>
+  <div style="font-weight:700;margin-top:6px">あなたの称号は</div>
+  <div class="tn">${R.n}</div>
+ </div>
+ <div class="card"><p>${R.d}</p></div>
+ <div class="card"><h2>復習するとよい講義</h2>
+  ${missL.length?missL.map(([l,n])=>`<div class="kv"><span>📘 ${l} ${LN[l]}</span><b>${n}問ミス</b></div>`).join(''):'<p>全問正解！どの講義の内容もしっかり身についています。</p>'}
+ </div>
+ <div class="card"><h2>10問の答え合わせ</h2>
+  ${Q.map((q,i)=>`<div class="rv"><span class="muted">${i+1}年目</span><span>${q.q}<br><b>答え：${q.o[q.a]}</b></span><span class="mk" style="color:${S.ans[i]===q.a?'var(--ok)':'var(--up)'}">${S.ans[i]===q.a?'⭕':'❌'}</span></div>`).join('')}
+ </div>
+ <div class="card"><h2>10年後の資産 ${yen(fin)}</h2>
+  <p class="${gain>=0?'u':'d'}" style="font-weight:800;font-size:18px">${gain>=0?'＋':'−'}${Math.abs(gain).toFixed(1)}％（スタート100万円）</p>
+  <div class="fig"><svg id="ch"></svg></div>
+  <div class="legend"><span><i style="background:var(--acc)"></i>あなた</span><span><i style="background:var(--sub)"></i>5つに均等に買って放置</span><span><i style="background:#2f9a5a"></i>ずっと預金</span></div>
+  <div class="kv" style="margin-top:10px"><span>5つに均等に買って放置</span><b>${yen(B.e[10])}</b></div>
+  <div class="kv"><span>ずっと預金のまま</span><b>${yen(B.d[10])}</b></div></div>
+ <div class="card"><h2>あなたの10年間</h2>
+  <div class="kv"><span>値下がりした国債</span><b style="white-space:normal">${bondTxt}</b></div>
+  <div class="kv"><span>利上げのとき</span><b style="white-space:normal">${bankHike}</b></div>
+  <div class="kv"><span>9年目（工場の倒産）</span><b style="white-space:normal">${cutTxt}</b></div>
+  <div class="kv"><span>売り買いした回数</span><b>${nTr}回</b></div>
+  <p class="muted" style="margin-top:10px">金利が動くと、預金・国債・株・不動産・金はそれぞれちがう向きに動きます。次に総裁の発表があったら、何をどの順で確かめるか、教科書のワークに書いてみましょう。</p></div>
+ <div class="card"><h2>称号の一覧</h2><div class="ranks">${RK.map(r=>`<div class="${r===R?'me':''}">${r.ic} <b>${r.n}</b>（${r.min}問以上）</div>`).join('')}</div></div>
+ <button class="ghost" style="width:100%;margin-bottom:10px" id="cp">結果をコピー</button>
+ <button class="pri" id="again">もう一度あそぶ</button>`;
+ show('sResult');
+ const svg=$('ch'),dr=()=>drawChart(svg,S.hist,B.e,B.d);dr();const ro=new ResizeObserver(dr);ro.observe(svg);
+ $('again').onclick=()=>{ro.disconnect();show('sTitle')};
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(`ほしぞら町の相場師2〜金利の嵐〜：予想${sc}/10問正解で称号は${R.ic}「${R.n}」！10年後の資産は${yen(fin)}でした`);$('cp').textContent='コピーしました'}catch(e){$('cp').textContent='コピーできませんでした'}};
+}
+}
+</script>
+</body>
+</html>

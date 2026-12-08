@@ -448,6 +448,13 @@ function ac(){
   }catch(e){return null;}
   return AC;
 }
+// iPhoneのマナーモードでも鳴るように：オーディオを「再生」モードにして、最初のタップで音を有効化
+try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+function unlockAudio(){
+  try{const a=ac();if(!a)return;const b=a.createBuffer(1,1,22050);const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);if(a.state==='suspended')a.resume();}catch(e){}
+  document.removeEventListener('touchend',unlockAudio,true);document.removeEventListener('click',unlockAudio,true);
+}
+document.addEventListener('touchend',unlockAudio,true);document.addEventListener('click',unlockAudio,true);
 function out(node,wet){node.connect(MASTER);if(wet){const g=AC.createGain();g.gain.value=wet;node.connect(g);g.connect(REV);}}
 function tone(f,t,dur,type,vol,slideTo,o){
   const a=ac(); if(!a) return; o=o||{}; const t0=a.currentTime+t;

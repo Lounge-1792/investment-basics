@@ -109,16 +109,18 @@ p{margin:.4em 0}
 <section id="sTitle">
   <div class="hero">
     <svg viewBox="0 0 400 300" aria-hidden="true">
-      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2160"/><stop offset=".7" stop-color="#5a3d8f"/><stop offset="1" stop-color="#ff9a6b"/></linearGradient></defs>
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d2a72"/><stop offset=".42" stop-color="#b44a7e"/><stop offset=".72" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffc56b"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff1b8" stop-opacity=".9"/><stop offset=".45" stop-color="#ffd27a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient></defs>
       <rect width="400" height="300" fill="url(#sky)"/>
-      <g fill="#ffd54a"><circle cx="40" cy="36" r="2"/><circle cx="110" cy="70" r="1.5"/><circle cx="180" cy="24" r="2"/><circle cx="260" cy="58" r="1.5"/><circle cx="360" cy="34" r="2"/><circle cx="320" cy="96" r="1.2"/></g>
-      <circle cx="200" cy="262" r="46" fill="#ffd54a" opacity=".9"/>
-      <polyline points="20,150 60,160 95,178 125,200 150,212 170,206 190,214 215,196 245,186 280,160 320,140 380,110" fill="none" stroke="#ffd54a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle cx="245" cy="186" r="7" fill="#ff7a59" stroke="#fff" stroke-width="2"/>
-      <path d="M0 240 Q100 220 200 238 T400 228 V300 H0Z" fill="#2f2770"/>
-      <g fill="#3b3290"><rect x="20" y="200" width="44" height="60" rx="4"/><rect x="70" y="186" width="36" height="74" rx="4"/><rect x="300" y="196" width="40" height="64" rx="4"/><rect x="346" y="206" width="40" height="54" rx="4"/></g>
-      <g fill="#ffd54a"><rect x="30" y="214" width="9" height="9" rx="2"/><rect x="46" y="232" width="9" height="9" rx="2"/><rect x="80" y="200" width="8" height="8" rx="2"/><rect x="310" y="210" width="9" height="9" rx="2"/><rect x="358" y="220" width="9" height="9" rx="2"/></g>
-      <rect x="0" y="266" width="400" height="34" fill="#1a1442"/>
+      <g fill="#ffe9a8" opacity=".7"><circle cx="46" cy="30" r="1.6"/><circle cx="352" cy="26" r="1.8"/><circle cx="300" cy="58" r="1.2"/></g>
+      <circle cx="200" cy="236" r="110" fill="url(#glow)"/>
+      <circle cx="200" cy="240" r="50" fill="#ffd66b"/>
+      <polyline points="20,150 60,160 95,178 125,200 150,212 170,206 190,214 215,196 245,186 280,160 320,140 380,110" fill="none" stroke="#fff4d6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="245" cy="186" r="7" fill="#ff5a3c" stroke="#fff" stroke-width="2"/>
+      <path d="M0 240 Q100 220 200 238 T400 228 V300 H0Z" fill="#4a2a5e"/>
+      <g fill="#5b3470"><rect x="20" y="200" width="44" height="60" rx="4"/><rect x="70" y="186" width="36" height="74" rx="4"/><rect x="300" y="196" width="40" height="64" rx="4"/><rect x="346" y="206" width="40" height="54" rx="4"/></g>
+      <g fill="#ffd66b"><rect x="30" y="214" width="9" height="9" rx="2"/><rect x="46" y="232" width="9" height="9" rx="2"/><rect x="80" y="200" width="8" height="8" rx="2"/><rect x="92" y="222" width="8" height="8" rx="2"/><rect x="310" y="210" width="9" height="9" rx="2"/><rect x="324" y="230" width="9" height="9" rx="2"/><rect x="358" y="220" width="9" height="9" rx="2"/></g>
+      <rect x="0" y="266" width="400" height="34" fill="#2e1a44"/>
     </svg>
     <h1><small>シリーズ最終章</small>ほしぞら町の相場師3<em>〜反発の合図〜</em></h1>
   </div>
@@ -334,8 +336,7 @@ function decide(){
 function after(){
  const st=STAGES[S.st],a=st.after,ch=S.choice[S.st];
  let extra='';
- if(st.inc){const n=st.inc[1]-st.inc[0]+1;extra=`<div class="kv"><span>あなたの増額</span><b>${ch===2.5?'なし（2.5万円のまま）':`月${ch}万円 × ${n}か月`}</b></div><div class="kv"><span>ふだんより多く入れたお金</span><b>${man((ch-2.5)*1e4*n)}</b></div>`;
-  if(S.st===1){const w=plan(S.choice.concat([2.5,2.5,2.5]).slice(0,3));extra+=`<div class="kv"><span>いちばん下がったときの損益</span><b class="${w.worst<0?'d':'u'}">${w.worst<0?'−':'+'}${man(Math.abs(w.worst))}</b></div><p class="muted">ずっと積み立ててきたお金全体で見た、いちばん苦しかったときの含み損益です。</p>`}}
+ if(st.inc){const n=st.inc[1]-st.inc[0]+1;extra=`<div class="kv"><span>あなたの増額</span><b>${ch===2.5?'なし（2.5万円のまま）':`月${ch}万円 × ${n}か月`}</b></div><div class="kv"><span>ふだんより多く入れたお金</span><b>${man((ch-2.5)*1e4*n)}</b></div>`;}
  else extra=`<div class="kv"><span>あなたの増額</span><b>なし（同じ月に高値を回復）</b></div>`;
  openSheet(`<span class="tag">その後のほしぞら平均</span><div class="headline">${a.h}</div><p>${a.b}</p>${extra}
  ${talk(a.s)}${a.s2?talk(a.s2):''}
@@ -363,7 +364,7 @@ function result(){
  const A=plan([2.5,2.5,2.5]),B=plan([3.5,3.5,3.5]),Y=plan(S.choice);
  const miss={};S.ans.forEach(a=>{if(!a.ok)miss[a.r]=(miss[a.r]||0)+1});
  const ml=Object.entries(miss).sort((a,b)=>b[1]-a[1]);
- const row=(n,p,me)=>`<tr class="${me?'me':''}"><td>${n}</td><td>${man(p.inv)}</td><td>${man(p.fin)}</td><td class="${p.worst<0?'d':''}">${p.worst<0?'−':'+'}${man(Math.abs(p.worst))}</td></tr>`;
+ const row=(n,p,me)=>`<tr class="${me?'me':''}"><td>${n}</td><td>${man(p.inv)}</td><td>${man(p.fin)}</td></tr>`;
  $('res').innerHTML=`
  <p class="muted" style="text-align:center">10年後。観測所のホシノ先生が、あなたの記録ノートを開きました…</p>
  <div class="rank"><div style="font-weight:700">判定の正解</div>
@@ -374,10 +375,10 @@ function result(){
  <div class="card"><h2>10年間の積立の結果</h2>
   <div class="fig" style="height:220px"><svg id="rc"></svg></div>
   <div class="legend"><span><i style="background:var(--acc)"></i>あなた</span><span><i style="background:var(--down)"></i>B ルールどおり3.5万円</span><span><i style="background:var(--sub)"></i>A ずっと2.5万円</span></div>
-  <table class="cmp" style="margin-top:10px"><thead><tr><th></th><th>入れたお金</th><th>最後の資産</th><th>いちばん苦しいとき</th></tr></thead><tbody>
+  <table class="cmp" style="margin-top:10px"><thead><tr><th></th><th>入れたお金</th><th>最後の資産</th></tr></thead><tbody>
   ${row('あなた',Y,true)}${row('B ルールどおり',B)}${row('A ずっと2.5万円',A)}</tbody></table>
   <p class="muted" style="margin-top:8px">あなたの選択：${S.choice.map((c,k)=>`ステージ${k+1} ${c}万円`).join('／')}</p>
-  <p class="muted">「いちばん苦しいとき」は、入れたお金にくらべて資産がいちばん減っていた時点の損益です。増やすほど最後の資産は増えやすい一方、ダマシのときの負担も大きくなります。</p></div>
+  <p class="muted">増やすほど最後の資産は増えやすい一方、ダマシのときは負担も大きくなります。生活に無理のない範囲で決めることが大切です。</p></div>
  <div class="card"><h2>シリーズのまとめ</h2>
   <div class="kv"><span>1</span><span style="flex:1">FTDは反発の初期の手がかり。ダマシもある</span></div>
   <div class="kv"><span>2</span><span style="flex:1">FTDの判定と、「いくら足すか」の決定は別</span></div>
